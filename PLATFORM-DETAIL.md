@@ -1712,7 +1712,7 @@ The generated specs validate cleanly in Charlotte and Castellan. When Augur is i
 
 ### Surfaces and Hardening
 
-- **CLI and MCP server:** every command can emit JSON. The MCP server exposes 23 tools over stdio or SSE using the same handlers and gate enforcement as the CLI. Durable sessions are keyed by a validated session ID, so any server instance can serve any request.
+- **CLI and MCP server:** every command can emit JSON. The MCP server exposes its tools over stdio or SSE using the same handlers and gate enforcement as the CLI. Durable sessions are keyed by a validated session ID, so any server instance can serve any request.
 - **Passthrough-first:** runs on Claude Code passthrough by default, with one subprocess call per user message. Chancery's own actions travel as tagged JSON and are parsed with a real JSON decoder. Malformed actions are dropped before they are dispatched.
 - **Path safety:** session IDs and knowledge references are checked against strict patterns at every persistence entry point, which closes path traversal for CLI and MCP callers alike. Output directory names are sanitized and length-capped.
 - **Fleet drift audit:** a `doctor` command checks Chancery against the live Charlotte block catalog, Castellan's prompt floor, Citadel's profile coverage and the fleet's default model.
