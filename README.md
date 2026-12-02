@@ -47,7 +47,7 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 ### Postern — Claude Code products, ready for a regulated buyer
 
-Products built on Claude Code skills and hooks work, and then stall at the buyer's security review. Postern converts the product into a system the customer owns — Go MCP servers plus governed agents — and wraps it in the controls an enterprise buyer requires: identity and access, audit, change management, backup and recovery, monitoring. It replays the original's recorded behavior against the converted system, lists every difference, and **refuses to sign while any difference is unaccepted**. The evidence package is Ed25519-signed and mapped to SOC 2 criteria; customer source reaches a model only behind a consent token, and every approval is bound to a hash of the exact tool, arguments, target and session. **Skills port; governance and evidence don't.** First customer committed October 2026.
+Products built on Claude Code skills and hooks work, and then stall at the buyer's security review. Postern converts the product into a system the customer owns — Go MCP servers plus governed agents — and wraps it in the controls an enterprise buyer requires: identity and access, audit, change management, backup and recovery, monitoring. It replays the original's recorded behavior against the converted system, lists every difference, and **refuses to sign while any difference is unaccepted**. The evidence package is Ed25519-signed and mapped to SOC 2 criteria; customer source reaches a model only behind a consent token, and every approval is bound to a hash of the exact tool, arguments, target and session. **Skills port; governance and evidence don't.**
 
 ### Foreman — containment for coding agents you did not write and do not trust
 
@@ -66,8 +66,6 @@ Everyone else engineers the agent loop. Foreman engineers the thing that survive
 | **Passport** | Replays every new release against runs a person approved and names new behavior — a network destination the approved version never dialed |
 | **Approve-by-hash** | A named approver signs the program's and the policy's hashes offline; where policy requires approval, an unapproved run never starts |
 | **Gate for AI-written changes** | AI-written changes are judged in a sandbox by a judge the change cannot reach; changes to the judge, gate, crypto or verifier always go to a person |
-
-General availability targeted for January 2027.
 
 ### KILLBOX — detection and response for AI agents
 
