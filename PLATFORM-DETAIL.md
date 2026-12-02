@@ -40,9 +40,11 @@ Los Altos, CA · [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com) · [LinkedIn](htt
 
 **Co-CEO &amp; Governed Agentic AI Architect, Interlocutor.** I architected and wrote the platform. My co-CEO, Jenifer McIntosh &mdash; CIPP/US privacy, compliance and IP lawyer &mdash; owns the legal side. That partnership is the thesis: engineers guessing at the law build controls that fail an audit, and legal policy no runtime can enforce isn't governance at all. We build the two halves against each other &mdash; which is what makes autonomous AI agents deployable in the markets that cannot tolerate a mistake.
 
+**Flagship: Foreman.** AI agents shouldn't grade their own homework. Foreman puts your own agents, a vendor's agents and the MCP servers they call under one hash-pinned policy, judges them on the kernel's record of what they actually did, stops them at the policy's limits, and seals evidence an auditor verifies offline.
+
 **Security is the core problem.** Every team shipping AI agents hits the same wall: the prototype works, then production demands answers nobody can prove &mdash; what an agent is allowed to do, what happens when it tries something else, how you stop it, and how you show an auditor that all of it held. This platform answers each question in deterministic code, with **no model anywhere in the decision path**, which is why every answer is testable and explainable.
 
-**Built against 30+ standards and frameworks:** EU AI Act, NIST AI RMF, NIST 800-53, NIST 800-171, NIST CSF 2.0, NIST IR 8596, FedRAMP Low / Moderate / High, DoD IL4 / IL5, CMMC Levels 1–3, CNSSP-12, CNSA 2.0, FIPS 140-3, FIPS 204 (ML-DSA), DISA STIG, HIPAA, PCI-DSS v4.0, SOC 2, ISO 27001, ISO 42001, ISO 42005, GDPR, GLBA Safeguards, FFIEC IT Handbook, SOX ITGC, OCC SR 11-7, FINRA, MAS AI risk management, Singapore IMDA, OWASP Top 10 for LLM and Agentic Applications, CoSAI, COPPA. Controls are compiled in at design time, enforced at runtime, and evidenced in hash-chained records mapped to the controls they satisfy.
+**Built against 30+ standards and frameworks:** EU AI Act, NIST AI RMF, NIST 800-53, NIST 800-171, NIST CSF 2.0, NIST IR 8596, FedRAMP Low / Moderate / High, DoD IL4 / IL5, CMMC Levels 1–3, CNSSP-15, CNSA 2.0, FIPS 140-3, FIPS 204 (ML-DSA), DISA STIG, HIPAA, PCI DSS v4.0, SOC 2, ISO 27001, ISO 42001, ISO 42005, GDPR, GLBA Safeguards, FFIEC IT Handbook, SOX ITGC, SR 11-7 / OCC 2011-12, FINRA, MAS AI risk management, Singapore IMDA, OWASP Top 10 for LLM and Agentic Applications, CoSAI, COPPA. Controls are compiled in at design time, enforced at runtime, and evidenced in hash-chained records mapped to the controls they satisfy.
 
 **Python where iteration speed matters · Rust where blast radius does.** Rust ships as hardened static builds: static musl in a `FROM scratch` image, full RELRO and a non-executable stack, LTO, stripped symbols, `panic=abort`, overflow checks, and unsafe code forbidden where it matters most.
 
@@ -58,7 +60,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 │   Built against FIPS 140-3 · CNSA 2.0 · IL5 baselines · FedRAMP · SOC 2  │
 ├──────────────────────────────────────────────────────────────────────────┤
 │  FLAGSHIPS          Foreman      Postern       KILLBOX                   │
-│                     (contain)    (convert)     (detect & respond)        │
+│                     (supervise)  (convert)     (detect & respond)        │
 ├──────────────────────────────────────────────────────────────────────────┤
 │  DESIGN-TIME        Castellan  Charlotte  Citadel  Catechist  Recon      │
 │  COMPILERS          (agents)   (context)  (design) (prompts)  (inbound)  │
@@ -94,7 +96,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 **Assessment, Attestation &amp; Evidence** &nbsp;&nbsp; [Aegis](#14-aegis--pre-deployment-security-audit-for-ai-agents) · [Audit Pro](#15-audit-pro--productized-governance-audit-for-ai-agents) · [Chronicle](#16-chronicle--runtime-attestation--compliance-observability) · [Drawbridge](#17-drawbridge--governed-agent-to-agent-transport-across-organizations) · [Ordinance](#18-ordinance--living-compliance-programs-and-cmmc-assessment) · [Argus](#19-argus--continuous-compliance-for-the-ai-runtime)
 
-**Governed Delivery &amp; Sovereign Deployment** &nbsp;&nbsp; [Legation](#20-legation--governed-delivery-into-the-customers-vpc) · [Arsenal](#21-arsenal--hardened-mcp-server-library) · [Hydra](#22-hydra--governed-ai-egress-gateway) · [Garrison](#23-garrison--hardened-operator-console) · [Key Server](#24-key-server--licensing-and-entitlement-backbone) · [Cutout](#25-cutout--sovereign-post-quantum-file-transfer) · [Spyglass](#26-spyglass--governed-local-browser-for-agents)
+**Governed Delivery &amp; Sovereign Deployment** &nbsp;&nbsp; [Legation](#20-legation--governed-delivery-into-the-customers-vpc) · [Arsenal](#21-arsenal--hardened-mcp-server-library) · [Hydra](#22-hydra--governed-ai-egress-gateway) · [Garrison](#23-garrison--hardened-operator-console) · [Key-Server](#24-key-server--licensing-and-entitlement-backbone) · [Cutout](#25-cutout--sovereign-post-quantum-file-transfer) · [Spyglass](#26-spyglass--governed-local-browser-for-agents)
 
 **Agentic Product &amp; Delivery** &nbsp;&nbsp; [Chancery](#27-chancery--ai-chief-product-officer) · [Augur](#28-augur--ai-center-of-excellence-as-code) · [Verity](#29-verity--scrum-master-and-delivery-intelligence) · [Steward](#30-steward--product-owner-intelligence) · [Reeve](#31-reeve--governed-atlassian-administration) · [Author](#32-author--story-and-epic-coaching)
 
@@ -110,7 +112,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 # Flagships
 
-*Three products that carry the platform to market. Contain, convert, detect.*
+*Three products that carry the platform to market. Supervise, convert, detect.*
 
 </div>
 
@@ -154,7 +156,7 @@ Fan out N agents and every report can be honest and correct in isolation while t
 ### Evidence an Auditor Checks Offline
 - Every action, refusal and verdict lands on a SHA-384 hash-linked chain signed with ML-DSA-87 (CNSA 2.0). A witness can countersign checkpoints into an append-only ledger that refuses a rollback or fork.
 - `foreman-verify` is a separate static binary with no network access and no state, "for an auditor who does not take the operator's word for it." It tells a chain verified with its end proven apart from a valid prefix whose end nothing proves, and it holds signed verdicts and approvals to keys the auditor pinned.
-- One scanner masks secrets in tool output and in the chain before anything is sealed.
+- One scanner masks every secret it recognises, in tool output and in the chain, before anything is sealed.
 - Every run states the trust properties that were actually in effect, never the ones that were configured.
 
 ### Around the Supervisor
@@ -220,7 +222,7 @@ With the customer's consent, each scenario first runs three times through the or
 ### The Evidence Package and the Converter's Own Controls
 | | |
 |:--|:--|
-| **Package** | A public part for the reviewer and a private part for the customer, both hashed into one manifest under an ed25519 signature. A bundled check script (bash, sha256sum, OpenSSL) verifies the public part on its own |
+| **Package** | A public part for the reviewer and a private part for the customer, both hashed into one manifest under an Ed25519 signature. A bundled check script (bash, sha256sum, OpenSSL) verifies the public part on its own |
 | **Control matrix** | Each envelope control, how it is implemented and its evidence files, mapped to SOC 2 Trust Services Criteria in a framework-neutral format |
 | **Refuses to sign** | An unverified component, an unaccepted difference, a critical vulnerability in any deployed image, a high-severity finding neither fixed nor covered by a VEX statement, a missing SBOM, a found secret, source-derived content in the public part, a broken ledger, or wording that claims compliance, certification or attestation |
 | **Privacy boundary** | Customer source reaches a model only through two consent-gated paths, and the type system enforces it: a stage that needs source without the consent token does not compile |
@@ -269,7 +271,8 @@ One entry point evaluates every action through an ordered pipeline and returns e
 **Containment in the gap.** KILLBOX contains an action in nine cases:
 - the behavioral sensor is dark under a fail-closed tier;
 - egress would cross a channel no sensor observes (refused at every tier, so an unhooked path becomes a known refusal);
-- a tool falls outside the agent's pre-committed mandate, or the mandate was committed after the first untrusted input;
+- a tool falls outside the agent's pre-committed mandate;
+- the mandate was committed after the first untrusted input;
 - bytes-out or call count passes a per-task, per-session or rolling-window ceiling;
 - a would-be sever is held for a human;
 - a delegated call exceeds the intersection of every delegator's authority (the confused deputy);
@@ -295,7 +298,7 @@ Response safety puts bounds on the kill switch itself:
 
 ### Content-Blind Evidence Spine
 - Every decision seals one record of IDs, verdict tokens, rule IDs and hashes. The protected datum appears only as its SHA-384 hash. A test asserts that the payload bytes never appear in the serialized record, and records with unknown fields are refused on read.
-- The seal is length-prefixed, so no field value can forge the boundary of the next field and two different records cannot share a digest. Hashing and signing run on AWS-LC, the library whose FIPS build holds a FIPS 140-3 validation, with no ring and no OpenSSL.
+- The seal is length-prefixed, so no field value can forge the boundary of the next field and two different records cannot share a digest. Hashing and signing run on AWS-LC, with no `ring` and no OpenSSL.
 - Each record is appended to an Ed25519-signed, hash-linked spine inside the same call that made the decision. With durable storage it is fsynced before the call returns, and a failed durable write is a refusal: a decision never outlives its record.
 - The spine produces an RFC 6962-style signed tree head over SHA-384. `killbox verify` re-checks a spine against an externally pinned key and a previously published checkpoint, which is what detects a truncated log. KILLBOX states plainly that a hash chain alone proves only internal consistency.
 - Break-glass escrow answers "was this record disclosed?" without giving up content-blindness by default. It is off unless enabled, sealed with AES-256-GCM, dual-control to capture and to open, and time-boxed. Its policy fields are bound into the encryption, so editing them makes the blob refuse to open.
@@ -345,7 +348,7 @@ Code generation treats the spec as untrusted input. Spec text placed into genera
 | **Enforcing gate hooks** | Lifecycle and Seneschal hooks are registered as enforcing, and the loop reads their verdict before each turn and before each tool call. A suspended or retired agent does not run, and a blocked call does not execute |
 | **Destructive actions** | Unknown tools default to destructive. A human rejection blocks the call and records a refusal. If no approval channel (Slack, Teams, email) is configured, the call is denied. Per-step gates run before tool side effects |
 | **Blocked tools** | Calls are refused by tool name or by tool category before the risk check |
-| **Kill switch** | Checked every turn and fail-closed: any kill file present stops the agent. Signed kill files (HMAC-SHA384) log a verified issuer and reason |
+| **Kill switch** | Checked every turn and fail-closed: any kill file present stops the agent. HMAC-authenticated kill files (HMAC-SHA384) log a verified issuer and reason |
 | **Activation gate** | An agent that declares required MCP servers will not start unless those servers are configured and actually reached |
 | **Agent identity** | Each turn gets a proof-of-possession agent JWT attached to outbound A2A envelopes. Verifiers enforce audience and refuse a replayed token ID |
 | **Lifecycle** | STAGED &rarr; ACTIVE &rarr; SUSPENDED &rarr; DEPRECATED &rarr; RETIRED, enforced through the gate hooks above |
@@ -363,7 +366,7 @@ Compiled agents, Python and Rust alike, are MCP clients built to the MCP 2026-07
 
 ### The Hardened Rust Target
 
-The defense profile is selected automatically from the compliance framework (DoD IL4/IL5, FedRAMP, CNSSP-12, CMMC). It emits a hardened static binary: FROM scratch, static musl, RELRO+NX, LTO, stripped, panic=abort, overflow checks. The container is built against DISA STIG. The dependency lock is resolved at export time, so image builds are reproducible and locked.
+The defense profile is selected automatically from the compliance framework (DoD IL4/IL5, FedRAMP, CNSSP-15, CMMC). It emits a hardened static binary: FROM scratch, static musl, RELRO+NX, LTO, stripped, panic=abort, overflow checks. The container is built against DISA STIG. The dependency lock is resolved at export time, so image builds are reproducible and locked.
 
 | Surface | Behavior |
 |:--|:--|
@@ -377,7 +380,7 @@ The defense profile is selected automatically from the compliance framework (DoD
 ### Compliance Mapping, Audit and CI
 
 - **Scored frameworks:** EU AI Act, NIST AI RMF, NIST CSF, ISO/IEC 42001, ISO/IEC 23894, ISO/IEC 27001, SOC 2, OWASP Top 10 for Agentic Applications, MITRE ATLAS, CSA AI controls, plus vendor-risk, incident-response and data-retention scorers.
-- **Framework reports:** HIPAA, PCI-DSS v4.0, GDPR Article 22, FINRA 2026, MAS AI Risk Management, Singapore IMDA, CoSAI, NIST IR 8596, ISO/IEC 42005, CSA ATF and Claude's constitution. Defense baselines (DoD IL4/IL5, FedRAMP, CMMC, CNSSP-12) are applied as behavioral-policy defaults inside the emitted agent.
+- **Framework reports:** HIPAA, PCI DSS v4.0, GDPR Article 22, FINRA 2026, MAS AI Risk Management, Singapore IMDA, CoSAI, NIST IR 8596, ISO/IEC 42005, CSA ATF and Claude's constitution. Defense baselines (DoD IL4/IL5, FedRAMP, CMMC, CNSSP-15) are applied as behavioral-policy defaults inside the emitted agent.
 - **Audit report:** a seven-section report covering identity, controls, execution, risk, security (Aegis findings), findings and attestation. It renders to JSON, HTML or PDF and is mapped to AIUC-1, ISO 42001, NIST AI RMF, OWASP LLM Top 10 and MITRE ATLAS.
 - **Governance diff in CI:** `castellan ci-diff` compiles the base and head specs, scores governance on both, and returns APPROVE / REVIEW / BLOCK, with output formatted for GitHub or GitLab.
 
@@ -475,22 +478,22 @@ Each framework profile carries behavioral defaults. A declared framework flows i
 
 | Sector | Profiles |
 |:--|:--|
-| **Federal and defense** | FedRAMP Low/Moderate/High, DoD IL4 and IL5, CNSSP-12, CMMC Levels 1&ndash;3, NIST IR 8596 |
+| **Federal and defense** | FedRAMP Low/Moderate/High, DoD IL4 and IL5, CNSSP-15, CMMC Levels 1&ndash;3, NIST IR 8596 |
 | **Healthcare and privacy** | HIPAA, GDPR |
-| **Financial services** | PCI-DSS v4.0.1, SOX ITGC, GLBA Safeguards Rule, FFIEC IT Handbook, OCC SR 11-7, FINRA 2026, MAS AI RM, SEC Reg D 506(b)/(c) |
+| **Financial services** | PCI DSS v4.0.1, SOX ITGC, GLBA Safeguards Rule, FFIEC IT Handbook, SR 11-7 / OCC 2011-12, FINRA 2026, MAS AI RM, SEC Reg D 506(b)/(c) |
 | **AI governance and assurance** | EU AI Act (high-risk and limited-risk), ISO/IEC 42005, Singapore IMDA, SOC 2 Type II |
 | **Professional and sector** | Legal-practice (ABA ethics, privacy counsel, family law), HUD Fair Housing, multifamily property management |
 
 ### Policy Compilers
 
-Every compiler is deterministic and regex-based. They use no LLM and run air-gapped.
+Every compiler is deterministic. They use no LLM and run air-gapped.
 
 | Compiler | Output |
 |:--|:--|
 | **Behavioral policy** | Built from stated intent merged over framework defaults, or fitted from observed Vigil metrics under compliance ceilings |
 | **Call stack** | Chain depth, circular-call detection, privilege-escalation prevention, sequence authorization |
 | **Autonomy progression** | Tier-based promotion and demotion rules |
-| **Crossing policy** | Drawbridge territory allowlists, signatures, rate limits and crypto suite (HMAC-SHA384, or hybrid post-quantum by default for DoD IL5 and CNSSP-12) |
+| **Crossing policy** | Drawbridge territory allowlists, signatures, rate limits and crypto suite (HMAC-SHA384, or hybrid post-quantum by default for DoD IL5 and CNSSP-15) |
 | **Governed failover** | Health checks, warm standby, spec-hash verification and attestation-chain requirements |
 | **Tool description scan** | 22 patterns at four severities: embedded directives, sensitive paths, exfiltration URLs, hidden execution, self-promotion, cross-server shadowing |
 | **Tool integrity** | SHA-384 pins over one canonical form shared with Charlotte, Castellan and Seneschal. Seneschal re-hashes at runtime |
@@ -529,7 +532,7 @@ The outcome is FAIL, INCOMPLETE or PASS. A check that did not run is never count
 | **Posture and coverage** | Classifies each control as satisfied, observed, gap or risk against the framework's NIST 800-53 surface, annotated with native criteria (e.g. SOC 2 CC6.1, HIPAA &sect;164.312). An adversarial verifier panel refutes false positives before scoring. Adds drift versus a prior baseline and one leverage-ranked remediation plan that fixes a control once across every framework that needs it |
 | **FedRAMP** | SSP in OSCAL JSON plus POA&M at Low, Moderate or High. Baselines come from the official FedRAMP Rev 5 data, with a hash of each source recorded |
 | **NIST 800-171 / CMMC L2** | SSP and SPRS score per the DoD Assessment Methodology. The 800-171A objectives catalog is generated from official NIST data, and a requirement counts as met only when all of its objectives are met. Emits a DoD POA&M |
-| **Other generators** | DISA STIG checklist (CKL export, CAT I&ndash;III); ISO/IEC 42001 assessment; FDA PCCP bounds tracking; IEC 62304 / ISO 14971 documentation; GLBA, PCI-DSS, FFIEC and SOX ITGC reports with NIST crosswalks |
+| **Other generators** | DISA STIG checklist (CKL export, CAT I&ndash;III); ISO/IEC 42001 assessment; FDA PCCP bounds tracking; IEC 62304 / ISO 14971 documentation; GLBA, PCI DSS, FFIEC and SOX ITGC reports with NIST crosswalks |
 | **Dynamic evidence** | Foreman detonation verdicts (from running an untrusted agent in containment) become compliance facts. They are credited only where the evidence concerns the subject, not the test rig, and a single run counts as *observed*, not *satisfied*. Containment concerns surface as risks |
 
 ---
@@ -630,7 +633,7 @@ Findings are also emitted as SARIF 2.1.0, so they land directly in GitHub code s
 
 The verdict workflow runs **scan &rarr; map &rarr; verdict &rarr; playbook &rarr; seal** against MCP, A2A or agent-source targets:
 
-- **Map.** Each check maps to priority-tagged citations (blocker, elevated, advisory) across PCI-DSS 4.0, HIPAA, SOC 2, FedRAMP, NIST 800-53 Rev. 5, NIST AI RMF, ISO 27001:2022, GDPR, the EU AI Act and the OWASP LLM Top 10 (2026).
+- **Map.** Each check maps to priority-tagged citations (blocker, elevated, advisory) across PCI DSS 4.0, HIPAA, SOC 2, FedRAMP, NIST 800-53 Rev. 5, NIST AI RMF, ISO 27001:2022, GDPR, the EU AI Act and the OWASP LLM Top 10 (2026).
 - **Verdict.** Three tiers, derived deterministically from finding counts and the governance score under the selected policy, with no LLM in the decision. The top tier means every severity count and the governance score are within the policy's limits. **CONDITIONAL** means high- or medium-severity findings exceed the policy's allowance. **REJECTED** means critical findings exceed it or the governance score falls below the policy minimum. Policies come built in (strict, relaxed, PCI-tuned, HIPAA-tuned) or as custom YAML that sets those limits. CI mode fails the pipeline on a rejection.
 - **Playbook.** Per-framework remediation steps, ordered blocker first.
 - **Seal.** The canonical bundle (target digest, scan output, policy, verdict, timestamp) is sealed with a SHA-384 digest. `verify` recomputes it, and `renew` re-scans under the same policy and chains the new result to its parent.
@@ -641,7 +644,7 @@ The governance score uses calibrated bands that separate an *ungoverned* agent (
 
 Each scan produces a reconstruction report and a compliance manifest with a full score breakdown. It also produces an auditor checklist with no pre-checked boxes, so auditors verify every item themselves. The package includes a CycloneDX 1.5 AI-SBOM, a business-language risk explainer for every mismatch class, and an OWASP LLM scorecard. Reports render to JSON, Markdown, PDF and self-contained HTML with no JavaScript and no remote assets.
 
-Framework assessments cover the EU AI Act (risk tier, Articles 9&ndash;15 and an Annex IV technical-documentation draft), NIST AI RMF, the OWASP LLM and Agentic AI Top 10s, GDPR, HIPAA, PCI-DSS v4.0, SOC 2, ISO/IEC 42001 and ISO/IEC 27001. A cross-standard synthesis flags contradictions between frameworks and deduplicates remediation, and a CoSAI MCP threat mapping is included. Controls that static analysis cannot verify are marked *not assessable*, never guessed.
+Framework assessments cover the EU AI Act (risk tier, Articles 9&ndash;15 and an Annex IV technical-documentation draft), NIST AI RMF, the OWASP LLM and Agentic AI Top 10s, GDPR, HIPAA, PCI DSS v4.0, SOC 2, ISO/IEC 42001 and ISO/IEC 27001. A cross-standard synthesis flags contradictions between frameworks and deduplicates remediation, and a CoSAI MCP threat mapping is included. Controls that static analysis cannot verify are marked *not assessable*, never guessed.
 
 ### Where Inbound Meets Outbound
 
@@ -681,14 +684,14 @@ Seneschal is a decision point, not an inline proxy. The enforcement point (the a
 | **Tool-result screening** | Size cap, injection scan of every text block a tool returns, denied data labels, refusal of server-initiated sampling, declared-capability checks on server input requests |
 | **Identity and crossings** | Per-node SPIFFE identities, with revoked or expired identities refused; per-call proof of the calling agent; cross-territory messages verified by HMAC-SHA384 before allow/block lists and rate counting |
 
-Extended pipelines cover a skill registry, cross-domain transfers across classification levels from Unclassified to TS/SCI (signed human approvals, quarantine and release), and bilateral federation agreements between Seneschal instances with a mutual kill switch. When both an agent and a server carry policy, the two are merged field by field and the stricter side wins each field; every verdict records which sides contributed.
+Extended pipelines cover a skill registry, a cross-domain transfer workflow that labels data from Unclassified through TS/SCI and requires signed human approval, quarantine and release (a policy layer, not an accredited cross-domain solution), and bilateral federation agreements between Seneschal instances with a mutual kill switch. When both an agent and a server carry policy, the two are merged field by field and the stricter side wins each field; every verdict records which sides contributed.
 
 ### Human Approval Without a Bypass
 A "human approval required" denial carries a requestable access request, HMAC-bound to the attested decision that produced it. An operator decides it, and the approval itself grants nothing: the enforcer re-evaluates with the approval attached, and Seneschal converts exactly that one denial into an allow, for that subject, action and resource, until it expires. Any other denial still stands, a forged approval leaves the denial in place, and every transition is attested.
 
 ### Attestation Chain
 - **Append-only and hash-linked** with SHA-384.
-- **Head anchored**: every append writes the chain height and head hash, so truncation, rollback or a wiped chain fails verification.
+- **Head anchored**: every append writes the chain height and head hash alongside the record.
 - **Fail-closed**: an allow that cannot be attested is not served.
 - **Minimum necessary**: records carry hashes of arguments and payloads, never the content.
 - **Shippable**: queryable over the API, exportable as a JSON audit bundle whose record hashes and chain links verify offline (the live chain also checks the head anchor), projected to Vigil-Edge as telemetry, and synced upward when connected. Seneschal runs fully offline when disconnected and catches up on reconnect.
@@ -733,7 +736,7 @@ The honesty rule is enforced in tests: an inferred edge is rendered as a link wi
 **Prove.** The chain is scored against an intent set Citadel compiles: allowed tools, call budget per task, delegation depth, fan-out, denied data labels, human-in-the-loop tools, egress tools and spend caps. Chain-level checks include cross-boundary data flow (a salted HMAC fingerprint of a denied data class reaching another agent), exfiltration paths (a secret-class datum held, then passed to an egress tool), skipped human approvals and campaign spend. A cross-task memory catches the low-and-slow case: a secret read in one task and sent out in a later one.
 
 ### Corridors and the Enforcement Ramp
-Approved behavior is recorded as content-blind chain shapes in a versioned shape book. A live chain that uses approved tools off-script or past capacity, leaving every attested shape, is severed as an attack; behavior merely unseen since the baseline version raises a re-attestation signal and is never a kill, so a routine tool update does not become an outage. Operators move up a deliberate ramp: **observe** (live verdicts and would-have-severed logging, never blocking), **dry-run** (replay captured sessions to see what a corridor would sever), **diff and propose** (the behavior change rendered as a code review; approving it mints the next baseline version), then **enforce** (off-authority calls refused on the wire before the server sees them). Break-glass forwards a severed call but records a hash-anchored record of who bypassed what, and why.
+Approved behavior is recorded as content-blind chain shapes in a versioned shape book. A live chain that uses approved tools off-script or past capacity, leaving every attested shape, is severed as an attack; behavior merely unseen since the baseline version raises a re-attestation signal and is never a kill, so a routine tool update does not become an outage. Operators move up a deliberate ramp: **observe** (live verdicts and would-have-severed logging, never blocking), **dry-run** (replay captured sessions to see what a corridor would sever), **diff and propose** (the behavior change rendered as a code review; approving it mints the next baseline version), then **enforce** (off-authority calls refused on the wire before the server sees them). Break-glass forwards a severed call but writes a hash-anchored record of who bypassed what, and why.
 
 A vendor can ship a **conduct manifest**: a signed intent set plus shape book that travels with the agent. A valid Ed25519 signature proves integrity, a pinned publisher key proves identity, and an unsigned or tampered manifest is an error rather than a pass.
 
@@ -752,11 +755,11 @@ Compiled policy does not prove an agent is behaving. These three components watc
 | | **Vigil** | **Vigil-Edge** | **Barbican** |
 |:--|:--|:--|:--|
 | **Form** | FastAPI + Next.js portal; PostgreSQL/TimescaleDB and Redis in production | Single hardened Rust binary | Single Rust binary: stdio wrapper or Streamable HTTP reverse proxy |
-| **Watches** | Signed health packets from agents; relayed A2A events | Seneschal's decision telemetry | Every JSON-RPC message between client and server |
-| **Produces** | Alerts, incidents, signed kill files, amendment proposals | Scores, anomalies, alerts, amendment recommendations | Refusals, OpenTelemetry spans and metrics, a hash-chained ledger |
+| **Watches** | HMAC-sealed health packets from agents; relayed A2A events | Seneschal's decision telemetry | Every JSON-RPC message between client and server |
+| **Produces** | Alerts, incidents, HMAC-sealed kill files, amendment proposals | Scores, anomalies, alerts, amendment recommendations | Refusals, OpenTelemetry spans and metrics, a hash-chained ledger |
 
 ### Vigil &mdash; Fleet Portal
-- **Authenticated ingest**: each agent seals its health packet with an HMAC over canonical JSON under a per-tenant key, verified in constant time and de-duplicated; production refuses to start with a development signing key.
+- **Authenticated ingest**: each agent seals its health packet with an HMAC over canonical JSON under a per-tenant key, verified in constant time and de-duplicated; production refuses to start with a development HMAC key.
 - **Alerting**: thresholds on governance score, drift, guardrail spikes, cost budgets, authorization failures and intent drift. Tool-integrity failures and broken attestation chains are critical, and integrity, authorization, delegation, cost and kill-switch events open incidents automatically.
 - **Control**: HMAC-sealed kill files (agent, reason, issuer, time and expiry are all covered) that agents verify before halting; scheduled periodic re-approval of each agent; an autonomy evaluator that promotes, holds or demotes an agent within its compiled ceiling.
 - **A2A oversight**: registry, conversations, per-message policy decisions, violations and a live communication topology graph.
@@ -778,7 +781,7 @@ Barbican spawns or fronts the real MCP server and relays every message in both d
 | **Trust scoring** | Zero trust with memory: violations and online latency, error and size anomalies lower a server's score, clean time restores it, and a score below threshold gates future calls |
 | **Mesh topology** | An aggregator rebuilds the call graph from gateway edge reports, flags undeclared edges, fan-out/fan-in, hop depth and cross-domain calls, and enforcing gateways quarantine a blocked edge |
 
-Its policy and integrity manifest are verified against a detached Ed25519 signature and a pinned signer before loading; an unsigned file refuses to start, and a development waiver is itself written to the ledger. The ledger is append-only and SHA-384 hash-chained. It can be sealed with an off-host Ed25519 key, which proves the file was not replaced as well as not edited. A watch-only mode records every exchange (argument names, not values) before anything is enforced; a learn mode turns that record plus the tools' published schemas into a starter policy; and an activity report summarizes a week of it. It ships in three forms: the customer's own OpenTelemetry backend, a bundled collector with Prometheus, Tempo and Grafana, or a static `FROM scratch` air-gap build with no network exporter. All are stripped and non-root, with an optional FIPS 140-3 build on aws-lc. Citadel can emit Barbican's policy, but Barbican never requires Citadel.
+Its policy and integrity manifest are verified against a detached Ed25519 signature and a pinned signer before loading; an unsigned file refuses to start, and a development waiver is itself written to the ledger. The ledger is append-only and SHA-384 hash-chained. It can be sealed with an off-host Ed25519 key, which proves the file was not replaced as well as not edited. A watch-only mode records every exchange (argument names, not values) before anything is enforced; a learn mode turns that record plus the tools' published schemas into a starter policy; and an activity report summarizes a week of it. It ships in three forms: the customer's own OpenTelemetry backend, a bundled collector with Prometheus, Tempo and Grafana, or a static `FROM scratch` air-gap build with no network exporter. All are stripped and non-root, with an optional AWS-LC FIPS build. Citadel can emit Barbican's policy, but Barbican never requires Citadel.
 
 ---
 
@@ -863,7 +866,7 @@ The classification table is versioned data, not code. An action with no row is u
 - **Two Charlotte-compiled Rust capability servers**: a read server (list watched surfaces, diff surface state, read an artifact by principal-bound handle) and an action server (notify the principal, request approval). Each pins SHA-384 tool-description hashes with a startup self-check, keeps a blocked-tool list, constrains arguments at the call chokepoint and checks the kill switch on every call. Each carries a signed QA attestation from Citadel's ship gate.
 - **A Barbican sidecar in front of each server**, so a read-surface call can never name an action tool. Gateway policies are derived from the server specs, reconciled against Watchman's compiled autonomy ceiling (tool-chain depth 5, unsupervised turns 3, actions per session 12, destructive actions 0), and only then signed.
 - **Egress** goes through a terminating proxy that is not an open relay (anything not explicitly named is refused) and verifies the upstream certificate.
-- **Enrolment** uses the OAuth device authorization grant (RFC 8628). The credential is sealed into the Custodian, an approval by the wrong person is recorded as a cross-principal attempt with nothing sealed, and a withdrawal command ends custody when someone leaves.
+- **Enrollment** uses the OAuth device authorization grant (RFC 8628). The credential is sealed into the Custodian, an approval by the wrong person is recorded as a cross-principal attempt with nothing sealed, and a withdrawal command ends custody when someone leaves.
 - **Containment and stop**: a containment layer built on Foreman's cgroup primitive for guaranteed termination, and a local kill marker the resident process checks every second.
 
 ### Audit and Extension
@@ -1076,16 +1079,16 @@ The admin plane enforces **two-person integrity** for key rotation and retention
 
 ## 17. Drawbridge &mdash; Governed Agent-to-Agent Transport Across Organizations
 
-Drawbridge lets agents in two separate organizations (different networks, different security teams) coordinate without trusting the transport or each other. Every message crosses a policy gate on both sides, is authenticated (HMAC-SHA384 in v1, triple signatures in Plus) and is recorded in a hash-linked chain, so each side holds a tamper-evident record of every decision. It is built for cross-organization and classified-network deployments, designed toward CNSA 2.0 and CNSSP-12, with its round-3 lattice schemes pending migration to the final FIPS standards.
+Drawbridge lets agents in two separate organizations (different networks, different security teams) coordinate without trusting the transport or each other. Every message crosses a policy gate on both sides, is authenticated (HMAC-SHA384 in v1, triple signatures in Plus) and is recorded in a hash-linked chain, so each side holds a tamper-evident record of every decision. It is built for cross-organization deployments, designed toward CNSA 2.0 and CNSSP-15, with its round-3 lattice schemes pending migration to the final FIPS standards.
 
 ### The Territory Model
 
-A **territory** is a governance boundary: a set of agents under one crossing policy. A `Bridge` endpoint runs inside each territory, and all security lives in those endpoints. The carrier is treated as a dumb pipe; Telegram is the first carrier, and the transport interface takes anything that can move bytes.
+A **territory** is a governance boundary: a set of agents under one crossing policy. A `Bridge` endpoint runs inside each territory, and all security lives in those endpoints. The carrier is treated as a dumb pipe; the first carrier is a commodity messaging transport, and the transport interface takes anything that can move bytes.
 
 | Direction | Pipeline |
 |:--|:--|
-| **Outbound** | Build envelope with chain reference &rarr; outbound policy gate &rarr; sign &rarr; record in crossing chain &rarr; send |
-| **Inbound** | Recipient check &rarr; replay check against persistent nonce store &rarr; verify signature &rarr; inbound policy gate &rarr; record &rarr; deliver |
+| **Outbound** | Build envelope with chain reference &rarr; outbound policy gate &rarr; authenticate (HMAC or signature, per suite) &rarr; record in crossing chain &rarr; send |
+| **Inbound** | Recipient check &rarr; replay check against persistent nonce store &rarr; verify authenticator &rarr; inbound policy gate &rarr; record &rarr; deliver |
 
 Enforcement is **bilateral**: each side checks independently and neither trusts the other's judgment. A `kill` message propagates through the bridge and stops the receiving agent.
 
@@ -1135,7 +1138,7 @@ The Rust binaries share one hardening profile: LTO, stripped symbols, `panic=abo
 
 ## 18. Ordinance &mdash; Living Compliance Programs and CMMC Assessment
 
-Built on Citadel's sourced compliance catalogs, **Ordinance** generates a living compliance program (policy and control pairs, co-authored, fitted to the real environment and interwoven across every applicable framework into one reconciled program) and then mock-assesses it the way an assessor would. It is built so that it structurally cannot assert a compliance fact they cannot ground.
+Built on Citadel's sourced compliance catalogs, **Ordinance** generates a living compliance program (policy and control pairs, co-authored, fitted to the real environment and interwoven across every applicable framework into one reconciled program) and then mock-assesses it the way an assessor would. It is built so that it structurally cannot assert a compliance fact it cannot ground.
 
 ### One Description In, One Reconciled Program Out
 
@@ -1215,7 +1218,7 @@ Argus shares its rules-pack format with Citadel: Citadel emits a framework's dra
 | Key rotation age | Attested key age under the ceiling |
 | Chronicle chain continuity | No gaps in the attestation chain |
 
-Packs cover SOC 2 Type II, the HIPAA Security Rule, GDPR Article 32, PCI DSS v4, FedRAMP Low / Moderate / High, NIST SP 800-171, CMMC Levels 1&ndash;3, DISA STIG, FIPS 140-3, SR 11-7, DoD IL4 and IL5, and CNSSP-12. Verdicts separate **fail** from **insufficient evidence** and carry a confidence level (verified, probable, uncertain).
+Packs cover SOC 2 Type II, the HIPAA Security Rule, GDPR Article 32, PCI DSS v4, FedRAMP Low / Moderate / High, NIST SP 800-171, CMMC Levels 1&ndash;3, DISA STIG, FIPS 140-3, SR 11-7, DoD IL4 and IL5, and CNSSP-15. Verdicts separate **fail** from **insufficient evidence** and carry a confidence level (verified, probable, uncertain).
 
 ### Evidence Integrity
 
@@ -1232,7 +1235,7 @@ The **auditor evidence bundle** is a `.tar.gz` holding a signed manifest, the ve
 
 ### Integration and Accuracy Discipline
 
-- **Read-only external API** for GRC connectors (Drata, Vanta, OneTrust). Operator-issued bearer tokens are scoped by framework, severity floor and period range. Scope is immutable (changing it means rotating the token), the plaintext token is shown once and only its SHA-384 is stored, rate limits are per token, and errors follow RFC 7807. The API is off by default in sovereign and enclave deployments
+- **Read-only external API** for GRC connectors (Drata, Vanta, OneTrust). Operator-issued bearer tokens are scoped by framework, severity floor and period range. Scope is immutable (changing it means rotating the token), the plaintext token is shown once and only its SHA-384 is stored, rate limits are per token, and errors follow RFC 9457 (problem details). The API is off by default in sovereign and enclave deployments
 - **Internal mTLS API** for the platform gateway, and an **MCP stdio** tool surface
 - **Accuracy harness**: signed gold-set fixtures whose oracle labels are ratified by a framework expert with their own key, measuring false-positive rate and recall per framework, with two-sided pass/fail thresholds
 - **Deployment**: one binary for every platform tier, a single Kubernetes manifest with NetworkPolicy, a minimal seccomp profile, `#![forbid(unsafe_code)]` in every crate, and a static `FROM scratch` image
@@ -1357,7 +1360,7 @@ Each server embeds its knowledge bases at compile time and serves them two ways:
 | **Email** | DMARC | SPF / DKIM / DMARC validation, BOD 18-01, phishing defense |
 | **Supply Chain** | SBOM | CycloneDX / SPDX analysis, NTIA minimum elements, CISA KEV lookup, VEX generation |
 | **Incident** | Incident Response | Incident classification, notification checklists, HIPAA breach assessment, IR-plan review |
-| **Intelligence** | GitHub Intelligence | Compiled-in intelligence-tradecraft methodology (ACH, Diamond Model, kill chain) for GitHub signals: maintainer trust, supply-chain attack patterns, MCP threat patterns, sanctions screening. Its methodology is served from compiled-in knowledge for air-gapped use |
+| **Intelligence** | GitHub Intelligence | Compiled-in intelligence-tradecraft methodology (ACH, Diamond Model, kill chain) for GitHub signals: maintainer trust, supply-chain attack patterns, MCP threat patterns, sanctions screening; works air-gapped |
 
 ### What a Compiler Server Does
 
@@ -1445,12 +1448,13 @@ Garrison is a hardened console that a single operator runs to host governed agen
 | Component | Role |
 |:--|:--|
 | **Gateway** | Operator ingress (axum). Requires a CORS allowlist, per-IP rate limits and body limits, and won't start without its signing and admin keys |
+| **Operator auth** | CAC/PIV smart-card and WebAuthn login for the operator |
 | **Executor** | Runs the agent loop and sends every dispatched action through the Seneschal policy gate |
 | **Provider routing** | Anthropic, OpenAI, Gemini or Ollama, chosen per conversation |
 | **State** | Session checkpoints encrypted with AES-256-GCM using per-checkpoint HKDF-SHA384 keys |
-| **Crypto** | One CNSA 2.0 module: SHA-384, HMAC-SHA384, AES-256-GCM, HKDF-SHA384, Ed25519 |
+| **Crypto** | One crypto module: CNSA 2.0 hashing, MAC, encryption and key derivation (SHA-384, HMAC-SHA384, AES-256-GCM, HKDF-SHA384) plus Ed25519 signatures |
 | **Operator CLI** | `garrison init` (offline trial bundles), `garrison attest` (transparency log), `garrison bundle` (air-gap tarballs) |
-| **Web console** | A separate Next.js tier, so Node never enters the hardened Rust binary. It uses an HMAC-signed session cookie and fail-closed secrets, and its WebSocket proxy passes the operator identity in an HMAC-SHA384 token |
+| **Web console** | A separate Next.js tier, so Node never enters the hardened Rust binary. It uses an HMAC-authenticated session cookie and fail-closed secrets, and its WebSocket proxy passes the operator identity in an HMAC-SHA384 token |
 
 ### The Closed Allowlist
 
@@ -1487,7 +1491,7 @@ Garrison is a hardened console that a single operator runs to host governed agen
 
 ### Verifiable Audit
 
-The gateway's event tail is a SHA-384 hash chain over canonical JSON. `garrison attest publish` mints HMAC-SHA384-signed period summaries, each chained to the previous one by its hash back to an all-zero genesis record. The organization is published only as a hash. `garrison attest verify` recomputes every record locally and never trusts the gateway's own verify endpoint.
+The gateway's event tail is a SHA-384 hash chain over canonical JSON. `garrison attest publish` mints HMAC-SHA384-sealed period summaries, each chained to the previous one by its hash back to an all-zero genesis record. The organization is published only as a hash. `garrison attest verify` recomputes every record locally and never trusts the gateway's own verify endpoint.
 
 ### Garrison Mail: A Governed Workload
 
@@ -1497,9 +1501,9 @@ Garrison's hardened build profile applies throughout: LTO, stripped, `panic = ab
 
 ---
 
-## 24. Key Server &mdash; Licensing and Entitlement Backbone
+## 24. Key-Server &mdash; Licensing and Entitlement Backbone
 
-Key Server is the licensing and revocation service for Garrison and the fleet's compiled binaries. It issues signed license tokens and device-attested entitlement leases, signs revocation events for cross-region sync, and supports fully offline issuance for air-gapped sites. Token signing runs behind an HSM signer interface, and the in-memory development signer refuses to start without an explicit opt-in.
+Key-Server is the licensing and revocation service for Garrison and the fleet's compiled binaries. It issues signed license tokens and device-attested entitlement leases, signs revocation events for cross-region sync, and supports fully offline issuance for air-gapped sites. Token signing runs behind an HSM signer interface, and the in-memory development signer refuses to start without an explicit opt-in.
 
 ### Two Credential Paths
 
@@ -1519,7 +1523,7 @@ Key Server is the licensing and revocation service for Garrison and the fleet's 
 
 ### Sovereign Offline Tokens
 
-For SCIF and air-gapped deployments, admins issue offline tokens that the target validates cryptographically against a pinned Key Server public key, with no network. Issuing one requires the target machine's **attested device-root ID**, so the token is bound to that hardware. Garrison's verifier refuses an unbound token at the Sovereign tier. Each issuance is recorded in its own table.
+For SCIF and air-gapped deployments, admins issue offline tokens that the target validates cryptographically against a pinned Key-Server public key, with no network. Issuing one requires the target machine's **attested device-root ID**, so the token is bound to that hardware. Garrison's verifier refuses an unbound token at the Sovereign tier. Each issuance is recorded in its own table.
 
 ### Device Attestation and Issuance Transparency
 
@@ -1617,7 +1621,7 @@ The classes map directly onto Castellan autonomy ceilings: 1 = trivial, 2 = read
 
 ### In-Browser Enforcement
 
-The Chromium backend drives a local browser over the Chrome DevTools Protocol, with one persistent browser per process and one page per session. Some checks only the page driver can run, and they run there: every redirect hop is re-checked against the SSRF rules to mitigate DNS rebinding, `Authorization` and `Cookie` headers are stripped from cross-origin requests, and the main-frame HTTP status is captured so audit records show real outcomes. The default build ships without any Chromium dependency, which keeps air-gap and CI builds free of a browser binary until the operator enables one.
+The Chromium backend drives a local browser over the Chrome DevTools Protocol, with one persistent browser per process and one page per session. Some checks only the page driver can run, and they run there: every redirect hop is re-checked against the SSRF rules, so a redirect cannot land on an internal address; `Authorization` and `Cookie` headers are stripped from cross-origin requests, and the main-frame HTTP status is captured so audit records show real outcomes. The default build ships without any Chromium dependency, which keeps air-gap and CI builds free of a browser binary until the operator enables one.
 
 ### Framework Profiles
 
@@ -1627,13 +1631,13 @@ The Chromium backend drives a local browser over the Chrome DevTools Protocol, w
 | **HIPAA** | 30 min | 50 | Yes | PHI disclosure |
 | **FedRAMP High** | 15 min | 25 | Yes | &mdash; |
 | **DoD IL5** | 5 min | 10 | Yes | Exfiltration, classification downgrade |
-| **CNSSP-12** | 5 min | 10 | Yes | Exfiltration, classification downgrade, cross-domain transfer |
+| **CNSSP-15** | 5 min | 10 | Yes | Exfiltration, classification downgrade, cross-domain transfer |
 
 The strict frameworks override any caller request to skip redaction.
 
 ### Compiled, Not Hand-Written
 
-Spyglass is a Citadel-compiled artifact. The Citadel Conductor pipeline compiles the MCP specification separately for SOC 2, HIPAA, FedRAMP High, DoD IL5 and CNSSP-12. Each bundle carries an HMAC manifest, a Seneschal registration, a Vigil behavioral baseline, a command-channel configuration, a provenance record and a framework-specific knowledge bundle. Charlotte generates the Rust MCP server from that specification. The tool bodies and governance live in a separate runtime crate, so regenerating the server never overwrites the security logic. By design, Spyglass does no fingerprint randomization, proxy rotation or captcha solving, and no tool exposes JavaScript evaluation.
+Spyglass is a Citadel-compiled artifact. The Citadel Conductor pipeline compiles the MCP specification separately for SOC 2, HIPAA, FedRAMP High, DoD IL5 and CNSSP-15. Each bundle carries an HMAC manifest, a Seneschal registration, a Vigil behavioral baseline, a command-channel configuration, a provenance record and a framework-specific knowledge bundle. Charlotte generates the Rust MCP server from that specification. The tool bodies and governance live in a separate runtime crate, so regenerating the server never overwrites the security logic. By design, Spyglass does no fingerprint randomization, proxy rotation or captcha solving, and no tool exposes JavaScript evaluation.
 
 ---
 
@@ -1667,7 +1671,7 @@ The gates live in a state machine as `if` statements, not as prompt instructions
 
 ### Compliance and Bias Detection
 
-- **17 frameworks detected from the input itself:** PCI-DSS, HIPAA, GDPR, EU AI Act, NIST 800-53, COPPA, SOC 2, FedRAMP, HL7 FHIR, FINRA, GLBA, FFIEC, SOX ITGC, SR 11-7 and CMMC Levels 1&ndash;3. Detection is keyword-based and deterministic: two or more triggers activate a framework. Each framework routes to a Citadel compliance profile.
+- **17 frameworks detected from the input itself:** PCI DSS, HIPAA, GDPR, EU AI Act, NIST 800-53, COPPA, SOC 2, FedRAMP, HL7 FHIR, FINRA, GLBA, FFIEC, SOX ITGC, SR 11-7 and CMMC Levels 1&ndash;3. Detection is keyword-based and deterministic: two or more triggers activate a framework. Each framework routes to a Citadel compliance profile.
 - **Domain interrogation branches:** healthcare, financial services, federal, AI products and consumer privacy each add targeted questions and default non-functional requirements (PHI encryption, access logging, FIPS cryptography, SSP initiation, right to erasure). More than one branch can fire on the same input.
 - **Scoring enforces the obligation:** the checklist fails a PRD that leaves out the compliance NFRs or skips the compliance decision in its log. Industry templates double the weight of compliance items, so a healthcare PRD without HIPAA controls cannot reach threshold.
 - **Citadel bridge:** live scanner findings can become PRD NFRs, and unsatisfied controls become PRD risks.
@@ -1767,7 +1771,7 @@ The refusal templates (evidence absent; below the 0.5 confidence threshold) are 
 ### Provenance, Audit and Signed Distribution
 
 - **Replayable audit log:** every call appends its inputs, outputs, catalog hash, scorer version and verifier result, sealed with a SHA-384 record hash. Running the same inputs against the same catalog hash must produce the same answer.
-- **Sealed catalog bundle:** consumers load a signed archive instead of the operator's working files. It holds 18 seed catalogs, a manifest of per-catalog SHA-384 hashes and an HMAC-SHA384 signature checked when the bundle is opened. Consumers pin a compatible catalog version. While a bundle is active, every read comes from its in-memory snapshot, which rules out both tampering and drift between environments.
+- **Sealed catalog bundle:** consumers load a sealed archive instead of the operator's working files. It holds 18 seed catalogs, a manifest of per-catalog SHA-384 hashes and an HMAC-SHA384 tag checked when the bundle is opened. Consumers pin a compatible catalog version. While a bundle is active, every read comes from its in-memory snapshot, which rules out both tampering and drift between environments.
 - **Eval evidence ledger:** an append-only, hash-bound record of Forge evaluation runs (tool selection, parameter extraction, multi-step behavior, JSON failure rate, latency) that grounds catalog scores in measured behavior. A new model starts with scores conservatively inherited from its predecessor, and they change only when evidence arrives.
 - **Curated refresh:** refreshers pull candidates from HuggingFace and vendor documentation, and a person reviews each one before it enters the canonical seed. Every catalog change bumps a semantic version.
 
@@ -1777,7 +1781,7 @@ Citadel's spec generators, Chancery's Architect mode, Charlotte, Castellan, Aegi
 
 ### Compliance Posture and Runtime Tiers
 
-Augur is built against the EU AI Act high-risk obligations as its primary framework. ISO/IEC 42005 and OCC SR 11-7 model-risk overlays can be added per engagement. The agent and the MCP servers compile through Charlotte and Castellan from Citadel-generated specs; none of the agent code is hand-written. They compile into two runtime tiers:
+Augur is built against the EU AI Act high-risk obligations as its primary framework. ISO/IEC 42005 and SR 11-7 / OCC 2011-12 model-risk overlays can be added per engagement. The agent and the MCP servers compile through Charlotte and Castellan from Citadel-generated specs; none of the agent code is hand-written. They compile into two runtime tiers:
 
 - **Frontier:** Claude via Claude Code passthrough.
 - **Local quantized:** Ollama, for air-gapped or sovereign engagements where strategy data cannot leave the boundary.
@@ -2167,8 +2171,6 @@ A transparency tracker records every case the pipeline could not handle cleanly,
 
 </div>
 
-<br>
-
 ---
 
 <br>
@@ -2193,17 +2195,19 @@ flowchart LR
     AU --> CH
     CHA("Chancery<br/>Architect mode") -- validated at design time --> CA
     CHA --> CH
+    FO("Foreman<br/>independent supervisor") -- detonation verdicts --> CI
+    FO -- cgroup containment --> AM("Ambit<br/>governed assistant")
 
     classDef s fill:#0F172A,stroke:#7C3AED,stroke-width:2px,color:#E2E8F0
-    class CI,SE,TE,KB,VE,RE,CA,CH,DZ,AU,CHA s
+    class CI,SE,TE,KB,VE,RE,CA,CH,DZ,AU,CHA,FO,AM s
 ```
 
 ### The Loops
 
 | Loop | Path |
 |:--|:--|
-| **Detection &amp; response** | Agent action &rarr; Seneschal (block at the door) &rarr; Tessera (score the whole chain; at the enforcing tier, refuse the next step) &rarr; one sealed, content-blind record of both decisions on KILLBOX's signed evidence spine |
-| **Containment** | Agent or MCP server &rarr; Foreman (kernel sandbox, budgets inside the policy boundary, evidence-judged progress, verifier-decided completion, wave barrier) &rarr; verdict bound to the chain head &rarr; offline chain check for the auditor |
+| **Supervision** | Agent or MCP server &rarr; Foreman (kernel sandbox, budgets inside the policy boundary, evidence-judged progress, verifier-decided completion, wave barrier) &rarr; verdict bound to the chain head &rarr; offline chain check for the auditor |
+| **Detection &amp; response** | Agent action &rarr; Seneschal (block at the door) &rarr; Tessera (score the whole chain; at the Sovereign tier, refuse the rest of the chain) &rarr; one sealed, content-blind record of both decisions on KILLBOX's signed evidence spine |
 | **Conversion** | Claude Code product &rarr; Postern (read, triage, plan, build, add controls, verify against a recording of the original, sign) &rarr; customer-owned system and signed evidence for their auditor |
 | **Customer environment** | Operator skill IP &rarr; Legation signed, measured bag and per-task mandates &rarr; tools beside the customer's data &rarr; structure-only projection through a closed, fail-shut schema &rarr; operator. Hydra classifies every payload that leaves |
 | **Agent-to-agent** | Agent A &rarr; Drawbridge (both sides' policy gates, authenticated envelope, hash-chained crossing log, replay protection) &rarr; Agent B |
@@ -2224,7 +2228,7 @@ If your team is shipping AI agents into an environment that cannot tolerate a mi
 
 **Open to:** AI Security Architect, Forward Deployed and Field CTO, and Principal / Chief Architect roles in regulated-industry, federal and defense-tier AI. Strongest fit where one person must own the *whole stack* &mdash; compilers, runtime enforcement, detection, governed transport, evidence and the customer-facing surface &mdash; rather than one layer in isolation.
 
-> **Domain depth:** AI threat modeling · agent runtime security · MCP and A2A security · agent and MCP containment · agent identity · prompt-injection and tool-poisoning defense · runtime attestation and cryptographic evidence · post-quantum cryptography (CNSA 2.0, ML-DSA) · defense and federal compliance (FedRAMP, DoD IL4/IL5, CMMC, CNSSP-12, STIG) · OSCAL and ATO evidence automation · pre-deployment security audit · sovereign and air-gapped deployment · AI Center-of-Excellence advisory
+> **Domain depth:** AI threat modeling · agent runtime security · MCP and A2A security · agent and MCP containment · agent identity · prompt-injection and tool-poisoning defense · runtime attestation and cryptographic evidence · post-quantum cryptography (CNSA 2.0, ML-DSA) · defense and federal compliance (FedRAMP, DoD IL4/IL5, CMMC, CNSSP-15, STIG) · OSCAL and ATO evidence automation · pre-deployment security audit · sovereign and air-gapped deployment · AI Center-of-Excellence advisory
 
 <div align="center">
 

@@ -7,6 +7,8 @@
 **I build the security layer that lets AI agents into environments that cannot tolerate a mistake —**
 *defense, federal, healthcare, financial services. Deterministic enforcement on every governed tool call, containment for agents you did not write, and signed evidence an auditor can check.*
 
+**Flagship: [Foreman](#foreman--independent-supervisor-for-ai-agents-and-mcp-servers)** — AI agents shouldn't grade their own homework. Foreman runs them under a hash-pinned policy, judges them on the kernel's record, stops them at the policy's limits, and hands the auditor a signed record to verify offline.
+
 <br>
 
 ![Rust](https://img.shields.io/badge/Rust-Hardened_Static_Builds-DEA584?style=for-the-badge&logo=rust&logoColor=white)
@@ -29,41 +31,36 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 *Co-CEO, Interlocutor · 20+ years enterprise infrastructure · 2 IPOs · 5 acquisitions · Salesforce · Oracle · U.S. Air Force*
 
-[Flagships](#flagships) · [Threat Map](#threat-map) · [Pipeline](#the-pipeline) · [All Systems](#design-time-compilers) · **[Deep Dive →](PLATFORM-DETAIL.md)**
+[Flagships](#flagships) · [Threat Map](#threat-map) · [Pipeline](#the-pipeline) · [Systems](#design-time-compilers) · **[Deep Dive →](PLATFORM-DETAIL.md)**
 
 </div>
 
 ---
 
-## Interlocutor
+## Interlocutor, LLC
 
 **Co-CEO & Governed Agentic AI Architect.** I architected and wrote the platform. My co-CEO, Jenifer McIntosh — CIPP/US privacy, compliance and IP lawyer — owns the legal side. That partnership is the thesis: engineers guessing at the law build controls that fail an audit, and legal policy no runtime can enforce isn't governance at all. We build the two halves against each other — which is what makes autonomous AI agents deployable in the markets that cannot tolerate a mistake.
-
-**Flagship: [Foreman](#foreman--independent-supervisor-for-ai-agents-and-mcp-servers-you-did-not-write-and-do-not-trust)** — the independent supervisor for AI agents and MCP servers you did not write and do not trust. AI agents shouldn't grade their own homework: Foreman records what they actually did from the kernel, not their own account, stops them at the policy's limits, and leaves a post-quantum-signed record an auditor re-verifies offline.
-
-> **The wall every enterprise hits:** the prototype works, then production demands governance nobody can prove. A spec compiles into a governed agent, deterministic gates decide every governed tool call, and the decisions land on hash-chained evidence an auditor can re-verify.
 
 ---
 
 ## Flagships
 
-### Foreman — independent supervisor for AI agents and MCP servers you did not write and do not trust
+### Foreman — independent supervisor for AI agents and MCP servers
 
-AI agents shouldn't grade their own homework. Foreman runs your own agents, a vendor's agents, coding agents such as Claude Code, and the MCP servers they call under a hash-pinned policy, judges them on the kernel's record of what they actually did rather than their own account, stops them at the policy's limits, and seals the result as evidence an auditor verifies offline.
+Foreman puts your own agents, a vendor's agents, coding agents such as Claude Code, and the MCP servers they call under one hash-pinned policy. It judges them on the kernel's record of what they actually did rather than their own account, stops them at the policy's limits, and seals the result as evidence an auditor verifies offline.
 
-- **Stopping is a kernel guarantee.** By default every supervised agent runs in a bubblewrap namespace sandbox inside its own cgroup v2; each tick ends by killing the whole process tree and reading it back empty. A host that cannot provide this is reported degraded, and a policy can refuse to run without it.
-- **Budgets live inside the policy boundary.** Running out is an attested denial in the evidence chain, not a script falling out of a loop. There is no override flag.
-- **Progress is read from the kernel's record of what changed and a signed chain** — never from the agent's self-report — and "done" is decided by a verifier, never by the agent saying so.
-- **The union defect.** Fan out N agents; every report is honest and correct in isolation, and the tree is still broken. Foreman catches it at the barrier and refuses to build the next wave on top of it.
-- **It catches agents that game their tests.** The acceptance gate flags deleted tests, loosened assertions and forged exits — red-teamed with no false clean.
-- **Evidence an auditor checks without trusting the operator.** Every action, refusal and verdict lands on a SHA-384 hash-linked chain signed with ML-DSA-87 (CNSA 2.0), and a standalone offline verifier re-proves it with no network and no state.
+- **Stopping is a kernel guarantee.** By default every supervised agent runs in a bubblewrap namespace sandbox inside its own cgroup v2; each supervision cycle (tick) ends by killing the whole process tree and reading it back empty. A host that cannot provide this is reported degraded, and a policy can refuse to run without it.
+- **Budgets live inside the policy boundary.** Running out is a signed denial in the evidence chain, not a script falling out of a loop. There is no override flag.
+- **Progress is read from the kernel's record of what changed or a signed chain** — never from the agent's self-report — and "done" is decided by a verifier, never by the agent saying so.
+- **The union defect.** Fan out N agents; every report is honest and correct in isolation, and the tree is still broken. Foreman catches it when the agents' work is merged (the barrier) and refuses to build the next round on top of it.
+- **AI-written changes can't quietly weaken the tests.** The gate for AI-written changes names moves like deleted tests, tautological assertions and waived guards, and anything it cannot prove safe goes to a person — including any change to the judge, gate, crypto or verifier. It was red-teamed by agents that had read its source, and the evasions they found are published by name.
+- **Evidence an auditor checks without taking the operator's word for it.** Every action, refusal and verdict lands on a SHA-384 hash-linked chain signed with ML-DSA-87 (CNSA 2.0), and a standalone offline verifier re-proves it with no network and no state.
 
 | Around the supervisor | What it does |
 |---|---|
 | **Detonation** | Judges an untrusted MCP server or agent *before* approval: each tool exercised in its own sealed run, the verdict taken from the kernel's record of what it actually did |
 | **Passport** | Replays every new release against runs a person approved and names new behavior — a network destination the approved version never dialed |
 | **Approve-by-hash** | A named approver signs the program's and the policy's hashes offline; where policy requires approval, an unapproved run never starts |
-| **Gate for AI-written changes** | AI-written changes are judged in a sandbox by a judge the change cannot reach; changes to the judge, gate, crypto or verifier always go to a person |
 
 ### Postern — Claude Code products, ready for a regulated buyer
 
@@ -71,7 +68,7 @@ Products built on Claude Code skills and hooks work, and then stall at the buyer
 
 ### KILLBOX — detection and response for AI agents
 
-The endpoint-protection / EDR split, applied to agents, as an embeddable pre-execution decision engine. A per-action, default-deny gate (**Seneschal**) blocks the unsafe call at the door. A behavioral engine (**Tessera**) scores the whole task across MCP tool calls and agent hand-offs and, at the enforcing tier, **refuses the next step the moment the chain leaves its declared purpose** — catching the attack where every individual step is legal. It commits an agent's purpose before untrusted input arrives, holds every delegated call to the intersection of its delegators' authority (the confused deputy), and seals each decision into a content-blind evidence spine with an RFC 6962-style signed tree head. Proven on self-checking attack scenarios.
+The endpoint-protection / EDR split, applied to agents, as an embeddable pre-execution decision engine. A per-action, default-deny gate (**Seneschal**) blocks the unsafe call at the door. A behavioral engine (**Tessera**) scores the whole task across MCP tool calls and agent hand-offs and, at the Sovereign tier, **refuses the rest of the chain the moment it leaves its declared purpose** — catching the attack where every individual step is legal. It commits an agent's purpose before untrusted input arrives, holds every delegated call to the intersection of its delegators' authority (the confused deputy), and seals each decision into a content-blind evidence spine with an RFC 6962-style signed tree head. Demonstrated by self-checking attack demos that fail unless the real engines produce the real block.
 
 ---
 
@@ -86,7 +83,7 @@ The endpoint-protection / EDR split, applied to agents, as an embeddable pre-exe
 | Confused deputy | A delegated call can never exceed the intersection of every delegator's authority | KILLBOX |
 | Tool poisoning and rug pulls | Tool descriptions pinned with SHA-384 and re-checked on every governed call when integrity enforcement is on; generated MCP servers refuse to start if their tool surface drifts | Charlotte · Seneschal |
 | Excessive agency in agents you did not build | Real tools, permissions and boundaries reverse-engineered; OWASP Agentic-mapped audit | Recon · Aegis |
-| Runaway or deceptive agents | Kernel sandbox, progress from the kernel's record, verifier-decided completion, test-gaming detection | Foreman |
+| Runaway or deceptive agents | Kernel sandbox, progress from the kernel's record, verifier-decided completion, a gate that sends test-weakening changes to a person | Foreman |
 | Untrusted MCP servers and vendor agents | Detonated before approval: run sealed, every tool driven with ordinary and hostile input, what each tool declared compared with what the kernel recorded | Foreman |
 | Data exfiltration | Raw customer data never leaves; typed summaries cross a closed egress schema that fails shut, under a measured covert-channel budget; every payload classified at the boundary | Legation · Hydra |
 | Agent and operator impersonation | SPIFFE-format per-node IDs with revocation and expiry enforced at the gate; CAC/PIV and WebAuthn operator auth; TPM-quote-verified device enrollment (trust-on-first-use) | Seneschal · Garrison · Key-Server |
@@ -96,6 +93,8 @@ The endpoint-protection / EDR split, applied to agents, as an embeddable pre-exe
 ---
 
 ## The Pipeline
+
+**The wall every enterprise hits:** the prototype works, then production demands governance nobody can prove. A spec compiles into a governed agent, deterministic gates decide every governed tool call, and the decisions land on hash-chained evidence an auditor can re-verify.
 
 > Governance is not a layer added at the end. It is the thing being compiled, enforced, and proven at every step — each stage consuming the previous stage's hash-bound (SHA-384) output, with a live QA gate at the compile-to-runtime boundary.
 
@@ -122,8 +121,8 @@ flowchart LR
 | System | What it does |
 |---|---|
 | **Castellan** | Agent governance compiler. A declarative spec compiles into a provenance-carrying agent (SHA-384 manifests); for the Rust target, the governance contract — kill switch, autonomy ceiling, tool pins — is compiled into the binary. Twelve-plus export targets: Python package, Docker, FastAPI, Kubernetes, Temporal, Claude Code skills, air-gap bundles, LangGraph / CrewAI / AutoGen / Haystack, and a hardened static Rust binary. Code generation treats the spec as hostile input. Guardrail verdicts resolve BLOCK > REDACT > WARN > PASS, and a CI-ready governance regression gate exits non-zero when score, gates or critical findings regress. |
-| **Charlotte** | Context engineering compiler. Prompts, agent skills and MCP servers built through one typed pipeline with a 107-block catalog and context-window packing. Generated MCP servers carry SHA-384 tool-integrity pins and **refuse to start if their tool surface drifts**; a design-time scanner flags poisoning and exfiltration patterns in tool descriptions, and an honesty table states, per target, which governance fields are actually enforced. |
-| **Citadel** | Compiles behavioral intent into enforceable runtime policy across 31 compliance profiles; scans code for NIST 800-53 evidence crosswalked to ten frameworks; drafts FedRAMP Rev 5 OSCAL SSPs with POA&M, NIST 800-171 SPRS scoring and ISO 42001 gap assessments. Its **ship gate**'s runtime lane stands up a throwaway PKI and a real Seneschal, runs each compiled MCP server over mutual TLS, proves tampered tools, protocol downgrades and injected results are refused, and signs the verdict (Ed25519). |
+| **Charlotte** | Context engineering compiler. Prompts, agent skills and MCP servers built through one typed pipeline with a 107-template library and context-window packing. Generated MCP servers carry SHA-384 tool-integrity pins and **refuse to start if their tool surface drifts**; a design-time scanner flags poisoning and exfiltration patterns in tool descriptions, and an honesty table states, per target, which governance fields are actually enforced. |
+| **Citadel** | Compiles behavioral intent into enforceable runtime policy across 31 compliance profiles; scans code for NIST 800-53 evidence crosswalked to ten frameworks; drafts FedRAMP Rev 5 OSCAL SSPs with POA&M, NIST 800-171 SPRS scoring and ISO 42001 gap assessments. Its **ship gate**'s optional runtime lane stands up a throwaway PKI and a real Seneschal, runs each compiled MCP server over mutual TLS, checks that tampered tools, protocol downgrades and injected results are refused, and signs the verdict (Ed25519). |
 | **Catechist** | Prompt design with provenance. Every spec carries a provenance block that `replay`, `counterfactual`, `explain` and `diff` all read from — a prompt's lineage is reconstructable, not remembered. It also audits prompts and agent skills from any source for embedded overrides, exfiltration URLs, hidden characters and jailbreak signatures. |
 
 ## Runtime Authority & Detection
@@ -148,7 +147,7 @@ flowchart LR
 | System | What it does |
 |---|---|
 | **Chronicle** | Evidence layer. Canonicalized runtime events hybrid-signed (Ed25519 + ML-DSA-65), mapped to SOC 2, HIPAA, NIST 800-53 and EU AI Act control packs, and exported as OSCAL assessment results and signed readiness bundles across commercial, regulated and sovereign tiers. Zero LLMs in the compliance-critical path. |
-| **Drawbridge** | Governed agent-to-agent transport between organizations. Both sides' policy gates check every crossing; each message is authenticated (HMAC-SHA384) and recorded on a hash-chained crossing log with replay protection. The Rust post-quantum suite adds hybrid key exchange, three independent signature families and Double-Ratchet forward secrecy. |
+| **Drawbridge** | Governed agent-to-agent transport between organizations. Both sides' policy gates check every crossing; each message is authenticated (HMAC-SHA384) and recorded on a hash-chained crossing log with replay protection. The Rust post-quantum suite (round-3 lattice schemes; FIPS 203/204 migration pending) adds hybrid key exchange, three independent signature families and Double-Ratchet forward secrecy. |
 | **Ordinance** | Compliance programs co-authored against the real stack and interwoven across every framework in scope — each control with a test specification, every gap a POA&M item — plus a CMMC Level 2 mock assessment across all 320 objectives with SPRS gap scoring and the 32 CFR 170.21 POA&M exclusions enforced from regulatory text. A language gate blocks certification claims in deliverables. |
 
 ## Governed Delivery & Sovereign Deployment
@@ -181,7 +180,7 @@ flowchart LR
 | **Hydra** | Egress gateway that classifies every payload before it crosses the boundary and routes it to a local model or an approved external model, behind a single-use human approval **bound by hash to the exact decision it authorized**. Under its built-in CUI floor, external egress is denied by default. |
 | **Garrison** | Hardened single-operator console for governed AI workloads: cosign-verified air-gap install bundles, fail-closed kill-switch, autonomy and cost gates on every model turn, a boot-time tool-poisoning scan, **CAC/PIV and WebAuthn operator authentication**, and tests that fail when the documentation drifts from the code. Four deployment tiers from hosted to air-gapped. |
 | **Key-Server** | Licensing and revocation service: signed license tokens, TPM-quote-verified device enrollment (trust-on-first-use) that never trusts the echoed nonce, signed revocation events, sovereign offline tokens, and a SHA-384 Merkle transparency log that commits each lease before it is signed. |
-| **Cutout** | Sovereign-tier post-quantum transfer: ML-KEM-1024 + X25519 hybrid key exchange, Ed25519 + ML-DSA-87 dual signatures, SPAKE2 pairing, and a FIPS-mode build that refuses to start outside FIPS mode. Two parties, one file — **no service ever holds a key or a copy**; when neither side can accept a connection, a relay forwards sealed frames it cannot read. |
+| **Cutout** | Sovereign-tier post-quantum transfer: ML-KEM-1024 + X25519 hybrid key exchange, Ed25519 + ML-DSA-87 dual signatures, SPAKE2-sealed rendezvous, and a FIPS-mode build that refuses to start outside FIPS mode. Two parties, one file — **no service ever holds a key or a copy**; when neither side can accept a connection, a relay forwards sealed frames it cannot read. |
 | **Spyglass** | Governed local-browser tools for agents, built for air-gapped and high-compliance sites: six MCP tools with SSRF, https-only, allowlist and action-ceiling checks before the browser acts, in place of cloud browser farms. |
 
 ---
@@ -195,7 +194,7 @@ flowchart LR
 |---|---|
 | **Chancery** | *Chief Product Officer.* Compiles unstructured input — voice transcripts, Slack threads, meeting notes — into complete PRDs through a code-enforced four-phase, three-gate workflow, then compiles the approved PRD into a build bundle for the major AI coding engines. **Architect mode** decomposes a raw customer scenario into a small set of agents and MCP servers under a hard agent cap, with design-time checks against the compilers' tier floors and context ceilings. |
 | **Steward** | *Product Owner.* Backlog intelligence across Jira, Confluence, Slack and Teams, with code signals imported from Verity — twenty-two product antipattern detectors, each with a confidence floor and severity tier. |
-| **Verity** | *Scrum Master.* Delivery intelligence under an engine-enforced evidence floor: blocked work invisible on the board, Monte Carlo completion forecasts from the team's own history, the full ceremony cadence. It reads Jira, Confluence and code hosts over a GET-only client proven to send zero writes; every Slack, Teams or email message is a human-approved draft, except factual notifications a fail-closed policy can auto-send. |
+| **Verity** | *Scrum Master.* Delivery intelligence under an engine-enforced evidence floor: surfaces blocked work the board doesn't show, Monte Carlo completion forecasts from the team's own history, the full ceremony cadence. It reads Jira and Confluence over a GET-only client proven to send zero writes and never writes to a code host; every Slack, Teams or email message is a human-approved draft, except factual notifications a fail-closed policy can auto-send. |
 | **Author** | Story authoring on a deterministic grader with **no model in the gate path**. |
 | **Reeve** | Governed Atlassian writes — change request → impact analysis → approval gate → sealed, single-use write token. Updates and deletes are snapshotted before they run, and rollback is itself a governed write. |
 | **Augur** | *AI Center of Excellence as code.* Catalog-bound, reproducible, auditable recommendations for models, providers and frameworks — an optional evidence layer under Citadel, Chancery, Charlotte, Castellan and Aegis. |
@@ -211,7 +210,7 @@ flowchart LR
 
 | System | What it does |
 |---|---|
-| **Aardvark** *(built at CloudGeometry)* | QA and application-security engine. Decides which checks a repository needs and runs them **ranked by business consequence** — requirement coverage against the PRD first, then secrets, dependencies, SAST, infrastructure-as-code, test coverage, licensing. Six outcome states, so a tool that never ran can never read as clean; a stage that cannot run returns inconclusive, never a pass. |
+| **Aardvark** *(built at CloudGeometry)* | QA and application-security engine that ranks the checks a repository needs by business consequence. |
 | **DayZero** | Day-zero comprehension for an undocumented estate. Reads a set of repositories and builds one model of what is actually there — every claim carrying an evidence grade and a provenance chain to file, line and commit; what it could not check is reported UNCHECKED, never zero. Untrusted code runs only in a no-network, read-only, capability-dropped sandbox behind an explicit flag. Run end to end on Cal.com, Keycloak, NATS and Pallets/Flask. |
 | **Stratum** | Extracts architecture from codebases with tree-sitter, generates unit tests, API tests and documentation, and runs deterministic quality gates — test-quality rules, a CWE-mapped security scan, mutation testing and intent verification — over the results. |
 
