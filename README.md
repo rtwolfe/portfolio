@@ -43,7 +43,7 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 ### Postern — Claude Code products, ready for a regulated buyer
 
-Products built on Claude Code skills and hooks work, and then stall at the buyer's security review. Postern converts the product into a system the customer owns — MCP servers plus governed agents — wraps it in the controls an enterprise buyer requires (identity and access, audit, change management, backup and recovery, monitoring), verifies the converted system behaves like the original, and hands the customer's auditor a signed evidence package mapped to SOC 2 and HIPAA. **Skills port; governance and evidence don't.** First customer signed October 2026.
+Products built on Claude Code skills and hooks work, and then stall at the buyer's security review. Postern converts the product into a system the customer owns — MCP servers plus governed agents — wraps it in the controls an enterprise buyer requires (identity and access, audit, change management, backup and recovery, monitoring), verifies the converted system behaves like the original, and hands the customer's auditor a signed evidence package mapped to SOC 2. **Skills port; governance and evidence don't.** First customer in October 2026.
 
 ### Foreman — containment for coding agents you did not write and do not trust
 
@@ -190,14 +190,14 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>Quality, Release Verification &amp; Field Tools</b></summary>
+<summary><b>Field Tools &amp; Quality Engineering</b></summary>
 
 <br>
 
 | System | What it does |
 |---|---|
-| **Aardvark** | Agentic QA and application-security engine. Reasons about a repository, determines which checks it actually requires, and runs them across thirteen categories **ranked by business consequence** — requirement coverage first, then secrets, dependencies, SAST, containers, infrastructure-as-code, test coverage, licensing. Reports what it did *not* check as prominently as what it found; a stage that cannot run returns inconclusive and never a pass. |
-| **Discovery** | Release verification for coding-harness deliveries. Point it at the PRD, the delivered repository, and the baseline it started from: every requirement graded against the code, every finding attributed as **introduced / inherited / fixed**, ending in one release-readiness decision. |
+| **Aardvark** *(built at CloudGeometry)* | QA and application-security engine. Reasons about a repository, determines which checks it actually requires, and runs them **ranked by business consequence** — requirement coverage first, then secrets, dependencies, SAST, infrastructure-as-code, test coverage, licensing. Reports what it did *not* check as prominently as what it found; a stage that cannot run returns inconclusive and never a pass. |
+| **Release verification** *(built at CloudGeometry)* | Grades every requirement in a PRD against the delivered code, ending in one release-readiness decision. |
 | **DayZero** | Day-zero comprehension for an undocumented estate. Reads a set of repositories and builds one graded, provenance-stamped model of what is actually there — served as web reports, a queryable store and an MCP server. It refuses to state anything it did not verify. Proven on Cal.com, Keycloak, NATS and Flask. |
 | **Stratum** | Extracts architecture from codebases in seven languages, generates tests and documentation, and validates both through quality gates. |
 
