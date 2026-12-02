@@ -22,7 +22,7 @@
 
 ![OWASP](https://img.shields.io/badge/OWASP-Agentic_Top_10-0F172A?style=flat-square)
 ![MCP](https://img.shields.io/badge/MCP_%26_A2A-Security-0F172A?style=flat-square)
-![Containment](https://img.shields.io/badge/Coding_Agent-Containment-0F172A?style=flat-square)
+![Containment](https://img.shields.io/badge/Agent_%26_MCP-Containment-0F172A?style=flat-square)
 ![Identity](https://img.shields.io/badge/Agent-Identity-0F172A?style=flat-square)
 ![Standards](https://img.shields.io/badge/30%2B-Standards_%26_Frameworks-DC2626?style=flat-square)
 
@@ -86,7 +86,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 <div align="center">
 
-**Flagships** &nbsp;&nbsp; [Foreman](#1-foreman--governed-outer-loop-supervisor-for-coding-agents) · [Postern](#2-postern--claude-code-products-rebuilt-as-systems-the-customer-owns) · [KILLBOX](#3-killbox--edr-for-ai-agents)
+**Flagships** &nbsp;&nbsp; [Foreman](#1-foreman--independent-supervisor-for-ai-agents-and-mcp-servers) · [Postern](#2-postern--claude-code-products-rebuilt-as-systems-the-customer-owns) · [KILLBOX](#3-killbox--edr-for-ai-agents)
 
 **Design-Time Compilers** &nbsp;&nbsp; [Castellan](#4-castellan--agent-governance-compiler) · [Charlotte](#5-charlotte--context-engineering-compiler) · [Citadel](#6-citadel--compliance-aware-design-intelligence) · [Catechist](#7-catechist--prompt-design-with-provenance) · [Recon](#8-recon--ai-agent-inspector)
 
@@ -118,9 +118,9 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 ---
 
-## 1. Foreman &mdash; Governed Outer-Loop Supervisor for Coding Agents
+## 1. Foreman &mdash; Independent Supervisor for AI Agents and MCP Servers
 
-Foreman supervises coding agents you did not write and do not trust, such as Claude Code, Codex or any headless agent, and decides from evidence the agent cannot forge when the work is done and when the agent must stop. It is built for the unattended loop: an agent that overspends, stalls, edits in circles, claims success it did not earn, or breaks a shared tree in a way no single agent can see.
+AI agents shouldn't grade their own homework. Foreman supervises AI agents and MCP servers you did not write and do not trust &mdash; your own agents, a vendor's HTTP/A2A agents, coding agents such as Claude Code and Codex, and the MCP servers and skills they call &mdash; and decides from evidence the agent cannot forge what it actually did, when the work is done and when it must stop. It is built for the unattended loop: an agent that overspends, stalls, edits in circles, claims success it did not earn, or breaks a shared tree in a way no single agent can see.
 
 ### The Inversion
 The usual outer loop is a wrapper script: loop under a ceiling, run the agent, repeat. The ceiling, the stop condition, the progress judgment and the verdict all sit outside the governance boundary, in a file the operator can edit, and when the loop stops nothing records why. Foreman moves all four inside an attested boundary. Tools it serves to an agent over MCP pass through a gate whose authorization type has a private constructor, so code that bypasses the gate does not compile.
@@ -2203,7 +2203,7 @@ flowchart LR
 | Loop | Path |
 |:--|:--|
 | **Detection &amp; response** | Agent action &rarr; Seneschal (block at the door) &rarr; Tessera (score the whole chain; at the enforcing tier, refuse the next step) &rarr; one sealed, content-blind record of both decisions on KILLBOX's signed evidence spine |
-| **Containment** | Coding agent &rarr; Foreman (kernel sandbox, budgets inside the policy boundary, evidence-judged progress, verifier-decided completion, wave barrier) &rarr; verdict bound to the chain head &rarr; offline chain check for the auditor |
+| **Containment** | Agent or MCP server &rarr; Foreman (kernel sandbox, budgets inside the policy boundary, evidence-judged progress, verifier-decided completion, wave barrier) &rarr; verdict bound to the chain head &rarr; offline chain check for the auditor |
 | **Conversion** | Claude Code product &rarr; Postern (read, triage, plan, build, add controls, verify against a recording of the original, sign) &rarr; customer-owned system and signed evidence for their auditor |
 | **Customer environment** | Operator skill IP &rarr; Legation signed, measured bag and per-task mandates &rarr; tools beside the customer's data &rarr; structure-only projection through a closed, fail-shut schema &rarr; operator. Hydra classifies every payload that leaves |
 | **Agent-to-agent** | Agent A &rarr; Drawbridge (both sides' policy gates, authenticated envelope, hash-chained crossing log, replay protection) &rarr; Agent B |
@@ -2224,7 +2224,7 @@ If your team is shipping AI agents into an environment that cannot tolerate a mi
 
 **Open to:** AI Security Architect, Forward Deployed and Field CTO, and Principal / Chief Architect roles in regulated-industry, federal and defense-tier AI. Strongest fit where one person must own the *whole stack* &mdash; compilers, runtime enforcement, detection, governed transport, evidence and the customer-facing surface &mdash; rather than one layer in isolation.
 
-> **Domain depth:** AI threat modeling · agent runtime security · MCP and A2A security · coding-agent containment · agent identity · prompt-injection and tool-poisoning defense · runtime attestation and cryptographic evidence · post-quantum cryptography (CNSA 2.0, ML-DSA) · defense and federal compliance (FedRAMP, DoD IL4/IL5, CMMC, CNSSP-12, STIG) · OSCAL and ATO evidence automation · pre-deployment security audit · sovereign and air-gapped deployment · AI Center-of-Excellence advisory
+> **Domain depth:** AI threat modeling · agent runtime security · MCP and A2A security · agent and MCP containment · agent identity · prompt-injection and tool-poisoning defense · runtime attestation and cryptographic evidence · post-quantum cryptography (CNSA 2.0, ML-DSA) · defense and federal compliance (FedRAMP, DoD IL4/IL5, CMMC, CNSSP-12, STIG) · OSCAL and ATO evidence automation · pre-deployment security audit · sovereign and air-gapped deployment · AI Center-of-Excellence advisory
 
 <div align="center">
 

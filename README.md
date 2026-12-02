@@ -19,7 +19,7 @@
 
 ![OWASP](https://img.shields.io/badge/OWASP-Agentic_Top_10-0F172A?style=flat-square)
 ![MCP](https://img.shields.io/badge/MCP_%26_A2A-Security-0F172A?style=flat-square)
-![Containment](https://img.shields.io/badge/Coding_Agent-Containment-0F172A?style=flat-square)
+![Containment](https://img.shields.io/badge/Agent_%26_MCP-Containment-0F172A?style=flat-square)
 ![Identity](https://img.shields.io/badge/Agent-Identity-0F172A?style=flat-square)
 ![Standards](https://img.shields.io/badge/30%2B-Standards_%26_Frameworks-DC2626?style=flat-square)
 
@@ -39,7 +39,7 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 **Co-CEO & Governed Agentic AI Architect.** I architected and wrote the platform. My co-CEO, Jenifer McIntosh — CIPP/US privacy, compliance and IP lawyer — owns the legal side. That partnership is the thesis: engineers guessing at the law build controls that fail an audit, and legal policy no runtime can enforce isn't governance at all. We build the two halves against each other — which is what makes autonomous AI agents deployable in the markets that cannot tolerate a mistake.
 
-**Flagship: [Foreman](#foreman--containment-for-coding-agents-you-did-not-write-and-do-not-trust)** — the independent supervisor for coding agents you did not write and do not trust. It proves what an agent did, stops it when the evidence says stop, and leaves a post-quantum-signed record an auditor re-verifies offline.
+**Flagship: [Foreman](#foreman--independent-supervisor-for-ai-agents-and-mcp-servers-you-did-not-write-and-do-not-trust)** — the independent supervisor for AI agents and MCP servers you did not write and do not trust. AI agents shouldn't grade their own homework: Foreman records what they actually did from the kernel, not their own account, stops them at the policy's limits, and leaves a post-quantum-signed record an auditor re-verifies offline.
 
 > **The wall every enterprise hits:** the prototype works, then production demands governance nobody can prove. A spec compiles into a governed agent, deterministic gates decide every governed tool call, and the decisions land on hash-chained evidence an auditor can re-verify.
 
@@ -47,9 +47,9 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 ## Flagships
 
-### Foreman — containment for coding agents you did not write and do not trust
+### Foreman — independent supervisor for AI agents and MCP servers you did not write and do not trust
 
-Everyone else engineers the agent loop. Foreman engineers the thing that survives the loop being wrong.
+AI agents shouldn't grade their own homework. Foreman runs your own agents, a vendor's agents, coding agents such as Claude Code, and the MCP servers they call under a hash-pinned policy, judges them on the kernel's record of what they actually did rather than their own account, stops them at the policy's limits, and seals the result as evidence an auditor verifies offline.
 
 - **Stopping is a kernel guarantee.** By default every supervised agent runs in a bubblewrap namespace sandbox inside its own cgroup v2; each tick ends by killing the whole process tree and reading it back empty. A host that cannot provide this is reported degraded, and a policy can refuse to run without it.
 - **Budgets live inside the policy boundary.** Running out is an attested denial in the evidence chain, not a script falling out of a loop. There is no override flag.
@@ -86,7 +86,8 @@ The endpoint-protection / EDR split, applied to agents, as an embeddable pre-exe
 | Confused deputy | A delegated call can never exceed the intersection of every delegator's authority | KILLBOX |
 | Tool poisoning and rug pulls | Tool descriptions pinned with SHA-384 and re-checked on every governed call when integrity enforcement is on; generated MCP servers refuse to start if their tool surface drifts | Charlotte · Seneschal |
 | Excessive agency in agents you did not build | Real tools, permissions and boundaries reverse-engineered; OWASP Agentic-mapped audit | Recon · Aegis |
-| Runaway or deceptive coding agents | Kernel sandbox, progress from the kernel's record, verifier-decided completion, test-gaming detection | Foreman |
+| Runaway or deceptive agents | Kernel sandbox, progress from the kernel's record, verifier-decided completion, test-gaming detection | Foreman |
+| Untrusted MCP servers and vendor agents | Detonated before approval: run sealed, every tool driven with ordinary and hostile input, what each tool declared compared with what the kernel recorded | Foreman |
 | Data exfiltration | Raw customer data never leaves; typed summaries cross a closed egress schema that fails shut, under a measured covert-channel budget; every payload classified at the boundary | Legation · Hydra |
 | Agent and operator impersonation | SPIFFE-format per-node IDs with revocation and expiry enforced at the gate; CAC/PIV and WebAuthn operator auth; TPM-quote-verified device enrollment (trust-on-first-use) | Seneschal · Garrison · Key-Server |
 | Behavioral drift | Per-agent fingerprints, drift scoring, authenticated kill-switch and review recommendations | Vigil-Edge · Barbican |
