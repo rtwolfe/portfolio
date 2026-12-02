@@ -57,8 +57,8 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 │            AI SECURITY & AGENT GOVERNANCE PLATFORM                       │
 │   Built against FIPS 140-3 · CNSA 2.0 · IL5 baselines · FedRAMP · SOC 2  │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  FLAGSHIPS          Postern      Foreman       KILLBOX                   │
-│                     (convert)    (contain)     (detect & respond)        │
+│  FLAGSHIPS          Foreman      Postern       KILLBOX                   │
+│                     (contain)    (convert)     (detect & respond)        │
 ├──────────────────────────────────────────────────────────────────────────┤
 │  DESIGN-TIME        Castellan  Charlotte  Citadel  Catechist  Recon      │
 │  COMPILERS          (agents)   (context)  (design) (prompts)  (inbound)  │
@@ -86,7 +86,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 <div align="center">
 
-**Flagships** &nbsp;&nbsp; [Postern](#1-postern--claude-code-products-rebuilt-as-systems-the-customer-owns) · [Foreman](#2-foreman--governed-outer-loop-supervisor-for-coding-agents) · [KILLBOX](#3-killbox--edr-for-ai-agents)
+**Flagships** &nbsp;&nbsp; [Foreman](#1-foreman--governed-outer-loop-supervisor-for-coding-agents) · [Postern](#2-postern--claude-code-products-rebuilt-as-systems-the-customer-owns) · [KILLBOX](#3-killbox--edr-for-ai-agents)
 
 **Design-Time Compilers** &nbsp;&nbsp; [Castellan](#4-castellan--agent-governance-compiler) · [Charlotte](#5-charlotte--context-engineering-compiler) · [Citadel](#6-citadel--compliance-aware-design-intelligence) · [Catechist](#7-catechist--prompt-design-with-provenance) · [Recon](#8-recon--ai-agent-inspector)
 
@@ -110,7 +110,7 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 # Flagships
 
-*Three products that carry the platform to market. Convert, contain, detect.*
+*Three products that carry the platform to market. Contain, convert, detect.*
 
 </div>
 
@@ -118,7 +118,59 @@ Before AI security: 20+ years of enterprise operations leadership &mdash; two IP
 
 ---
 
-## 1. Postern &mdash; Claude Code Products, Rebuilt as Systems the Customer Owns
+## 1. Foreman &mdash; Governed Outer-Loop Supervisor for Coding Agents
+
+Foreman supervises coding agents you did not write and do not trust, such as Claude Code, Codex or any headless agent, and decides from evidence the agent cannot forge when the work is done and when the agent must stop. It is built for the unattended loop: an agent that overspends, stalls, edits in circles, claims success it did not earn, or breaks a shared tree in a way no single agent can see.
+
+### The Inversion
+The usual outer loop is a wrapper script: loop under a ceiling, run the agent, repeat. The ceiling, the stop condition, the progress judgment and the verdict all sit outside the governance boundary, in a file the operator can edit, and when the loop stops nothing records why. Foreman moves all four inside an attested boundary. Tools it serves to an agent over MCP pass through a gate whose authorization type has a private constructor, so code that bypasses the gate does not compile.
+
+| Decision | In a wrapper script | In Foreman |
+|:--|:--|:--|
+| **Ceiling** | A shell variable | Budgets come from a policy pack pinned by its hash. The operator can tighten every axis but never exceed it, and there is no override flag |
+| **Stop** | A signal you hope lands | A kernel kill of the whole process tree, verified empty |
+| **Progress** | The agent's own report | The signed chain, or the kernel's record of what changed |
+| **Done** | The agent prints "DONE" | A verifier the pack declares. Verdicts are tri-state and bound to the chain head |
+
+### Stopping Is a Kernel Guarantee
+- By default, every supervised process (the agent, the outcome verifier, each fleet worker) is born inside its own cgroup; a host that cannot provide this is reported degraded, and a policy can refuse to run without it. A launcher places itself, reads its membership back, and only then executes the agent, so the agent's first instruction already runs inside the ceilings.
+- Every tick ends with `cgroup.kill` over the whole tree. The only accepted proof of termination is reading the group back empty; anything less is reported as a degraded result, never as success. The kill lands at the tick boundary by design, because stopping mid-tick would leave a half-written tree that no verdict covers.
+- A separate reaper holds a pipe to the supervisor. If the supervisor dies for any reason, SIGKILL included, the pipe closes and the reaper kills the tree. Before any run starts, a recovery sweep terminates runaway survivors. It judges owner liveness by process ID and start time, so a recycled PID cannot impersonate a dead supervisor.
+- The agent runs in a bubblewrap sandbox, and its writes land in its own overlay layer. Network egress is enforced by nftables rules keyed to its cgroup. When exec audit is on, a tracer installs a seccomp floor and records every program executed and every file opened, so that record comes from the kernel, not from the agent.
+- Packs *require* trust properties, such as kernel effect accounting, exec audit, egress denial and guaranteed termination. A run claims only the properties it verified about itself at runtime, rechecks them every tick, and halts the moment one lapses. `foreman preflight` probes what a host can actually provide and reports each property as provided, not provided or could not determine. It never folds the third answer into the first.
+
+### Budgets, Progress and "Done" From Evidence
+- **Budgets** sit inside the policy boundary. Enforcement is a decorator on the policy engine, so running out is an attested deny in the chain, not a script falling out of a loop. Ticks, wall-clock time, bytes written and model tokens are separate axes, and writes are charged from the structured action at the point it is attested, never self-reported. Across a fleet, the shared token pool is reserved by compare-and-swap before a worker launches. A live fan-out of real agents showed that observing spend only reacts after the money is gone, so admission holds budget up front, and a worker that cannot be funded never starts.
+- **Stall** means no effect. Only mutating actions count, reads are not progress, and test output is excluded so that nondeterministic output cannot make a wedged agent look busy.
+- **Divergence** means effect without convergence. A distance-to-done that stops falling halts the run, and a lookback window catches the two-state agent that fixes and reverts the same change.
+- **Verifiers** are a closed set the pack declares: a pack-supplied command (never agent-supplied), structural probes run through the gate, an *attested* verdict signed by a second party and bound to the current chain head (the air-gapped option), or none, in which case the run can never succeed.
+- **Verdicts are tri-state.** A refusal, a tool error or withheld content is *Indeterminate*, which halts the run; it is never folded into Pass. Because a verdict binds to the chain head, an agent cannot obtain a verdict in advance for a head that its own future actions determine.
+
+A run stops for exactly one named reason: **Verified** (the only success), **Budget exhausted**, **No progress**, **Indeterminate**, **Governance** (for example, the pack changed mid-run) or **Diverged**. `foreman explain` describes every refusal offline, including how its check works and who can resolve it, and it never says how to switch a check off.
+
+### Union-Defect Detection Across Parallel Waves
+Fan out N agents and every report can be honest and correct in isolation while the combined tree is broken. In the reference case, worker A deletes a helper and its only caller, worker B adds a new call to that helper, and worker C edits something unrelated. No two workers touch the same file, each passes on its own, and a git merge would resolve cleanly. `foreman fleet` runs each worker in its own overlay, merges the layers at a barrier, and runs the pack's probes against the union, which fails. The failure is sealed and the lineage is halted durably: no further wave may build on it until someone explicitly acknowledges it, because retrying from the same parent is exactly what a loop does next. Conflicting edits to one path, or a worker missing from the union, make a passing union Indeterminate. The barrier binds each worker's own signed chain, and `foreman wave verify` rebuilds every wave head offline.
+
+### Evidence an Auditor Checks Offline
+- Every action, refusal and verdict lands on a SHA-384 hash-linked chain signed with ML-DSA-87 (CNSA 2.0). A witness can countersign checkpoints into an append-only ledger that refuses a rollback or fork.
+- `foreman-verify` is a separate static binary with no network access and no state, "for an auditor who does not take the operator's word for it." It tells a chain verified with its end proven apart from a valid prefix whose end nothing proves, and it holds signed verdicts and approvals to keys the auditor pinned.
+- One scanner masks secrets in tool output and in the chain before anything is sealed.
+- Every run states the trust properties that were actually in effect, never the ones that were configured.
+
+### Around the Supervisor
+| Capability | What it does |
+|:--|:--|
+| **Detonation** | Judges an untrusted MCP server or agent before approval. It exercises each tool in its own sealed run (or, for an agent, ordinary and hostile tasks), takes the verdict from the kernel record and seals it into the run's chain |
+| **Passport** | Replays each new release against runs a person approved, and names new behavior such as a network destination the approved version never dialed |
+| **Approve-by-hash** | A named approver signs the program's and the policy's hashes on their own machine with a separate offline tool. Where the policy requires approval, a run without a valid one does not start |
+| **Gate for AI-written changes** | AI-written changes are judged in a sandbox by a judge the change cannot reach. Changes to the judge, gate, crypto or verifier always go to a person, and Foreman accepts its own changes through this gate |
+| **Framework packs** | Starting policies named for SOC 2, PCI DSS, HIPAA, GDPR and FedRAMP Moderate. Each denies network access by default and requires kernel containment |
+
+Foreman is delivered as a hosted service. Customers run only two small offline tools: the auditor's verifier and the approver's signing tool.
+
+---
+
+## 2. Postern &mdash; Claude Code Products, Rebuilt as Systems the Customer Owns
 
 Postern is a fixed-price conversion service from Interlocutor, LLC for companies whose product was built inside Claude Code (skills, subagents, slash commands, hooks and MCP configuration) and is now stalled at a regulated buyer's security review or an acquirer's diligence. It rebuilds the product as Go MCP servers and governed agents the customer owns, wraps them in an operating envelope, compares the result scenario by scenario with the original, and hands over a signed evidence package mapped to SOC 2 Trust Services Criteria. The positioning in one line: **skills port; governance and evidence don't.** Postern converts and hands over; it does not host.
 
@@ -176,58 +228,6 @@ With the customer's consent, each scenario first runs three times through the or
 | **Its own code** | Rust with unsafe code forbidden, fuzzed parsers, and dependency advisories and supply-chain audits enforced. It runs only on Interlocutor's servers, and customers never install it |
 
 The legal line is fixed: *your auditor attests; Postern hands them the evidence they review.*
-
----
-
-## 2. Foreman &mdash; Governed Outer-Loop Supervisor for Coding Agents
-
-Foreman supervises coding agents you did not write and do not trust, such as Claude Code, Codex or any headless agent, and decides from evidence the agent cannot forge when the work is done and when the agent must stop. It is built for the unattended loop: an agent that overspends, stalls, edits in circles, claims success it did not earn, or breaks a shared tree in a way no single agent can see.
-
-### The Inversion
-The usual outer loop is a wrapper script: loop under a ceiling, run the agent, repeat. The ceiling, the stop condition, the progress judgment and the verdict all sit outside the governance boundary, in a file the operator can edit, and when the loop stops nothing records why. Foreman moves all four inside an attested boundary. Tools it serves to an agent over MCP pass through a gate whose authorization type has a private constructor, so code that bypasses the gate does not compile.
-
-| Decision | In a wrapper script | In Foreman |
-|:--|:--|:--|
-| **Ceiling** | A shell variable | Budgets come from a policy pack pinned by its hash. The operator can tighten every axis but never exceed it, and there is no override flag |
-| **Stop** | A signal you hope lands | A kernel kill of the whole process tree, verified empty |
-| **Progress** | The agent's own report | The signed chain, or the kernel's record of what changed |
-| **Done** | The agent prints "DONE" | A verifier the pack declares. Verdicts are tri-state and bound to the chain head |
-
-### Stopping Is a Kernel Guarantee
-- By default, every supervised process (the agent, the outcome verifier, each fleet worker) is born inside its own cgroup; a host that cannot provide this is reported degraded, and a policy can refuse to run without it. A launcher places itself, reads its membership back, and only then executes the agent, so the agent's first instruction already runs inside the ceilings.
-- Every tick ends with `cgroup.kill` over the whole tree. The only accepted proof of termination is reading the group back empty; anything less is reported as a degraded result, never as success. The kill lands at the tick boundary by design, because stopping mid-tick would leave a half-written tree that no verdict covers.
-- A separate reaper holds a pipe to the supervisor. If the supervisor dies for any reason, SIGKILL included, the pipe closes and the reaper kills the tree. Before any run starts, a recovery sweep terminates runaway survivors. It judges owner liveness by process ID and start time, so a recycled PID cannot impersonate a dead supervisor.
-- The agent runs in a bubblewrap sandbox, and its writes land in its own overlay layer. Network egress is enforced by nftables rules keyed to its cgroup. When exec audit is on, a tracer installs a seccomp floor and records every program executed and every file opened, so that record comes from the kernel, not from the agent.
-- Packs *require* trust properties, such as kernel effect accounting, exec audit, egress denial and guaranteed termination. A run claims only the properties it verified about itself at runtime, rechecks them every tick, and halts the moment one lapses. `foreman preflight` probes what a host can actually provide and reports each property as provided, not provided or could not determine. It never folds the third answer into the first.
-
-### Budgets, Progress and "Done" From Evidence
-- **Budgets** sit inside the policy boundary. Enforcement is a decorator on the policy engine, so running out is an attested deny in the chain, not a script falling out of a loop. Ticks, wall-clock time, bytes written and model tokens are separate axes, and writes are charged from the structured action at the point it is attested, never self-reported. Across a fleet, the shared token pool is reserved by compare-and-swap before a worker launches. A live fan-out of real agents showed that observing spend only reacts after the money is gone, so admission holds budget up front, and a worker that cannot be funded never starts.
-- **Stall** means no effect. Only mutating actions count, reads are not progress, and test output is excluded so that nondeterministic output cannot make a wedged agent look busy.
-- **Divergence** means effect without convergence. A distance-to-done that stops falling halts the run, and a lookback window catches the two-state agent that fixes and reverts the same change.
-- **Verifiers** are a closed set the pack declares: a pack-supplied command (never agent-supplied), structural probes run through the gate, an *attested* verdict signed by a second party and bound to the current chain head (the air-gapped option), or none, in which case the run can never succeed.
-- **Verdicts are tri-state.** A refusal, a tool error or withheld content is *Indeterminate*, which halts the run; it is never folded into Pass. Because a verdict binds to the chain head, an agent cannot obtain a verdict in advance for a head that its own future actions determine.
-
-A run stops for exactly one named reason: **Verified** (the only success), **Budget exhausted**, **No progress**, **Indeterminate**, **Governance** (for example, the pack changed mid-run) or **Diverged**. `foreman explain` describes every refusal offline, including how its check works and who can resolve it, and it never says how to switch a check off.
-
-### Union-Defect Detection Across Parallel Waves
-Fan out N agents and every report can be honest and correct in isolation while the combined tree is broken. In the reference case, worker A deletes a helper and its only caller, worker B adds a new call to that helper, and worker C edits something unrelated. No two workers touch the same file, each passes on its own, and a git merge would resolve cleanly. `foreman fleet` runs each worker in its own overlay, merges the layers at a barrier, and runs the pack's probes against the union, which fails. The failure is sealed and the lineage is halted durably: no further wave may build on it until someone explicitly acknowledges it, because retrying from the same parent is exactly what a loop does next. Conflicting edits to one path, or a worker missing from the union, make a passing union Indeterminate. The barrier binds each worker's own signed chain, and `foreman wave verify` rebuilds every wave head offline.
-
-### Evidence an Auditor Checks Offline
-- Every action, refusal and verdict lands on a SHA-384 hash-linked chain signed with ML-DSA-87 (CNSA 2.0). A witness can countersign checkpoints into an append-only ledger that refuses a rollback or fork.
-- `foreman-verify` is a separate static binary with no network access and no state, "for an auditor who does not take the operator's word for it." It tells a chain verified with its end proven apart from a valid prefix whose end nothing proves, and it holds signed verdicts and approvals to keys the auditor pinned.
-- One scanner masks secrets in tool output and in the chain before anything is sealed.
-- Every run states the trust properties that were actually in effect, never the ones that were configured.
-
-### Around the Supervisor
-| Capability | What it does |
-|:--|:--|
-| **Detonation** | Judges an untrusted MCP server or agent before approval. It exercises each tool in its own sealed run (or, for an agent, ordinary and hostile tasks), takes the verdict from the kernel record and seals it into the run's chain |
-| **Passport** | Replays each new release against runs a person approved, and names new behavior such as a network destination the approved version never dialed |
-| **Approve-by-hash** | A named approver signs the program's and the policy's hashes on their own machine with a separate offline tool. Where the policy requires approval, a run without a valid one does not start |
-| **Gate for AI-written changes** | AI-written changes are judged in a sandbox by a judge the change cannot reach. Changes to the judge, gate, crypto or verifier always go to a person, and Foreman accepts its own changes through this gate |
-| **Framework packs** | Starting policies named for SOC 2, PCI DSS, HIPAA, GDPR and FedRAMP Moderate. Each denies network access by default and requires kernel containment |
-
-Foreman is delivered as a hosted service. Customers run only two small offline tools: the auditor's verifier and the approver's signing tool.
 
 ---
 
