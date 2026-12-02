@@ -39,6 +39,8 @@ Los Altos, CA&nbsp; ·&nbsp; [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com)&nbsp;
 
 **Co-CEO & Governed Agentic AI Architect.** I architected and wrote the platform. My co-CEO, Jenifer McIntosh — CIPP/US privacy, compliance and IP lawyer — owns the legal side. That partnership is the thesis: engineers guessing at the law build controls that fail an audit, and legal policy no runtime can enforce isn't governance at all. We build the two halves against each other — which is what makes autonomous AI agents deployable in the markets that cannot tolerate a mistake.
 
+**Flagship: [Foreman](#foreman--containment-for-coding-agents-you-did-not-write-and-do-not-trust)** — the independent supervisor for coding agents you did not write and do not trust. It proves what an agent did, stops it when the evidence says stop, and leaves a post-quantum-signed record an auditor re-verifies offline.
+
 > **The wall every enterprise hits:** the prototype works, then production demands governance nobody can prove. A spec compiles into a governed agent, deterministic gates decide every governed tool call, and the decisions land on hash-chained evidence an auditor can re-verify.
 
 ---
