@@ -118,4 +118,4 @@ I am co-CEO of **Interlocutor, LLC**, and I designed and wrote this platform. My
 
 Before this: more than 20 years running enterprise technology, two IPOs (Quinstreet and Responsys), five companies later acquired, senior roles at Salesforce and Oracle, and U.S. Air Force service on Minuteman missile systems.
 
-**Los Altos, California** · [rtwolfe@gmil.com](mailto:rtwolfe@gmail.com) · [LinkedIn](https://linkedin.com/in/timwolfe)
+**Los Altos, California** · [rtwolfe@gmail.com](mailto:rtwolfe@gmail.com) · [LinkedIn](https://linkedin.com/in/timwolfe)
