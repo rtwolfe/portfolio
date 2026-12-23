@@ -1,0 +1,121 @@
+<p align="center"><img src="assets/banner.png" alt="Tim Wolfe. Governed AI Systems for Regulated Environments. Co-CEO and architect, Interlocutor, LLC" width="100%"></p>
+
+<p align="center">
+<a href="https://rtwolfe.github.io/portfolio/stronghold/"><b>See Stronghold</b></a> &nbsp;·&nbsp;
+<a href="PLATFORM-DETAIL.md"><b>Technical detail</b></a> &nbsp;·&nbsp;
+<a href="https://linkedin.com/in/timwolfe"><b>LinkedIn</b></a>
+</p>
+
+I build the systems that let AI agents work in places that cannot tolerate a mistake: defense, banking and healthcare. The rules are built into the agent, code enforces them while it runs, and an auditor can check the record afterward.
+
+## Stronghold
+
+**A software factory for governed AI agents.** An idea goes in. A working agent comes out: designed, compiled, guarded and under a person's control. I designed and built all of it.
+
+<a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
+
+**26 applications · 47 connections between them · 35,000+ automated tests**
+
+**[Open the full Stronghold page](https://rtwolfe.github.io/portfolio/stronghold/)** or [download the PDF](Stronghold.pdf).
+
+## Signature products
+
+### Foreman
+
+**AI agents shouldn't grade their own homework.** Foreman runs an agent under a fixed policy, records what it does from the operating system instead of from the agent, and stops it at the policy's limits.
+
+- **Tests before approval.** An untrusted agent or MCP server runs sealed off. Foreman compares what it declared with what it actually did.
+- **Watches every release.** A new version is replayed against runs a person approved, and any new behavior is named.
+- **Guards the tests.** When an AI writes a code change, Foreman looks for weakened tests. What it cannot prove safe goes to a person.
+- **Proves it offline.** Each run is sealed with post-quantum signatures. An auditor checks it on their own machine, with no network.
+
+### Postern
+
+**Turns a product built inside Claude Code into a system the customer owns.** These products work, then stall at the buyer's security review. Postern rebuilds them to pass that conversation.
+
+- **Rebuilt, then compared.** The new system is checked against recordings of the original. Postern will not sign while any difference is unaccepted.
+- **Ready for a business buyer.** Sign-in and access control, audit, change control, monitoring, backup and recovery.
+- **Evidence included.** The customer gets a signed package mapped to the SOC 2 criteria, for their own auditor to review.
+
+### Cutout
+
+**Two computers. One file. Nothing in between.** Cutout sends files directly between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
+
+- **Built for the next generation of attacks.** Post-quantum and classical cryptography work together, so breaking one is not enough.
+- **Past transfers stay private.** Every session uses fresh keys, so a key stolen later does not open old transfers.
+- **You know who is on the other end.** Two people confirm each other once by reading eight words aloud.
+
+## Compliance, built in
+
+Pick a standard, or combine several and the strictest rule wins. Its rules decide what an agent may do, when a person must approve, and what goes on the record. They are set before the agent is ever built.
+
+| Field | Standards |
+|:--|:--|
+| **Federal and defense** | FedRAMP Low, Moderate and High · DoD IL4 and IL5 · CMMC Levels 1, 2 and 3 |
+| **Banking and finance** | PCI DSS 4.0.1 · SOX · GLBA · FFIEC · SR 11-7 · FINRA 2026 · MAS AI Risk · SEC 506(b) and 506(c) |
+| **Artificial intelligence** | EU AI Act High-Risk and Limited Risk · NIST IR 8596 · ISO 42005 · Singapore IMDA |
+| **Health, privacy and trust** | HIPAA · GDPR · SOC 2 Type II |
+
+What that means for one agent:
+
+- **HIPAA:** An agent may never access patient data without an authorized purpose and an audit trail. A person approves access to patient data, sending it, changing it.
+- **DoD IL5:** An agent may never send any data outside the air-gapped enclave. A person approves any outside communication, data access, configuration changes.
+- **PCI DSS:** An agent may never store full track data, CVV or PIN after authorization. A person approves access to card data, payment processing, data export.
+- **EU AI Act:** An agent may never make automated decisions with legal effect without human review. A person approves biometric processing, safety-critical decisions.
+
+**Then it writes the evidence:** FedRAMP security plans in OSCAL, NIST 800-171 plans with the SPRS score, DISA STIG checklists, ISO 42001 assessments, reports for PCI DSS, GLBA, FFIEC and SOX, model cards for SR 11-7, and change control plans for medical AI.
+
+## The rest of the platform
+
+| Design and build | What it does |
+|:--|:--|
+| **Chancery** | Turns an idea into a written product plan |
+| **Citadel** | Designs the agents, tool servers and rules |
+| **Castellan** | Compiles the agent, with its rules inside |
+| **Charlotte** | Compiles the tool servers an agent uses |
+| **Catechist** | Designs single prompts and agents |
+| **Augur** | Recommends which AI model to use, with evidence |
+
+| Guard and stop | What it does |
+|:--|:--|
+| **Seneschal** | Checks tool server calls against the rules and can block them |
+| **Herald** | Where a person approves or denies an action |
+| **Vigil** | The control screen where a person watches agents and presses Kill |
+| **KILLBOX** | Blocks a dangerous action and spots one that is building up |
+| **Tessera** | Follows a task across tools and agents, and catches the chain where every single step looked legal |
+| **Drawbridge** | Encrypted, signed messages between agents in different organizations |
+
+| Assess and prove | What it does |
+|:--|:--|
+| **Aegis** | Security audit of an agent before it ships |
+| **Recon** | Works out what an agent you did not build can actually do |
+| **Argus** | Checks AI tools and agents against the rules of 17 standards |
+| **Chronicle** | Signs what happened while agents ran and maps it to compliance controls |
+| **Ordinance** | Writes compliance programs, and runs CMMC Level 2 mock assessments |
+| **Assay** | Helps a consultant review a company for CMMC Level 2 |
+
+| Deliver | What it does |
+|:--|:--|
+| **Legation** | Runs agents inside a customer's own network, so raw data never leaves it |
+| **Arsenal** | Hardened, read-only security tool servers, built to run with no internet |
+| **Hydra** | Sends each request to the right AI model, and controls what data may leave |
+
+| Run the product team | What it does |
+|:--|:--|
+| **Steward** | Shows product owners the state of their plans |
+| **Verity** | Shows project managers what is going wrong, and forecasts the finish |
+| **Author** | Grades and coaches stories and epics |
+| **Reeve** | Makes approved changes in Jira and Confluence, and can roll them back |
+| **DayZero** | Reads an undocumented set of codebases and maps what is really there |
+
+**Measured on client engagements:** product plans went from two weeks to three days across eight products. Onboarding went from three weeks to a day-two brief across five engagements. Stories right the first time went from 60% to over 90%.
+
+How each one works: **[technical detail](PLATFORM-DETAIL.md)**.
+
+## About
+
+I am co-CEO of **Interlocutor, LLC**, and I designed and wrote this platform. My co-CEO, Jenifer McIntosh, is a privacy, compliance and IP lawyer (CIPP/US) and owns the legal side. Engineers guessing at the law build controls that fail an audit. Legal policy that no system can enforce isn't governance. We build the two halves together.
+
+Before this: more than 20 years running enterprise technology, two IPOs (Quinstreet and Responsys), five companies later acquired, senior roles at Salesforce and Oracle, and U.S. Air Force service on Minuteman missile systems.
+
+**Los Altos, California** · [LinkedIn](https://linkedin.com/in/timwolfe)
