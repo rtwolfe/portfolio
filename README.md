@@ -10,7 +10,7 @@ I build the systems that let AI agents work in places that cannot tolerate a mis
 
 ## Stronghold
 
-**From a product idea to a working beta, in weeks.** Stronghold is the toolset I designed and built to do it: AI agents and the tool servers behind them, compiled in Rust, with the standard built in from day one.
+**The compliance factory for AI agents.** Stronghold is the toolset I designed and built to design, build and test AI agents and the tool servers behind them, then watch over them while they work. Name the standard, such as HIPAA, SOC 2 or FedRAMP, and its rules are built in from day one. From a product idea to a working beta, in weeks.
 
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
 
