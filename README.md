@@ -10,11 +10,25 @@ I build the systems that let AI agents work in places that cannot tolerate a mis
 
 ## Stronghold
 
-**A software factory for governed AI agents.** An idea goes in. A working agent comes out: designed, compiled, guarded and under a person's control. I designed and built all of it.
+**From a product idea to a working beta, in weeks.** Stronghold is the toolset I designed and built to do it: AI agents and the tool servers behind them, compiled in Rust, with the standard built in from day one.
 
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
 
-**26 applications · 47 connections between them · 35,000+ automated tests**
+| | How it goes |
+|:--|:--|
+| **Day 0** | **The idea.** Talk it through. Chancery turns the product idea into a written plan and asks about whatever is missing. |
+| **Day 1** | **The design.** Citadel breaks the plan into agents and tool servers. Pick a standard, and its rules go into the design. |
+| **Days 2 to 4** | **The build.** Castellan compiles the agents. Charlotte compiles the tool servers. Both come out as finished Rust programs. |
+| **Day 5** | **The proof.** Each agent is attacked on purpose: forged orders, swapped tools, hidden instructions. The result is a signed report. |
+| **Week 2** | **The beta.** It connects to real systems. Seneschal checks each call, a person approves the risky ones in Herald, and Vigil can stop it. |
+
+**"I need a HIPAA agent."** One compiled program that waits for a person's yes before it changes a patient record, and stops in the middle of a job when it is told to.
+
+**"I need a HIPAA MCP server."** One compiled program that lets nobody in without a valid token, and will not start if one of its tools has been changed.
+
+Ask for both, and they come out already connected. Then change one word: FedRAMP, PCI DSS, SOC 2, CMMC, GDPR.
+
+**26 applications · 47 connections between them · 36,000+ automated tests**
 
 **[Open the full Stronghold page](https://rtwolfe.github.io/portfolio/stronghold/)** or [download the PDF](Stronghold.pdf).
 
