@@ -98,7 +98,7 @@ What that means for one agent:
 | **Vigil** | The control screen where a person watches agents and presses Kill |
 | **KILLBOX** | Blocks a dangerous action and spots one that is building up |
 | **Tessera** | Follows a task across tools and agents, and catches the chain where every single step looked legal |
-| **Drawbridge** | Encrypted, signed messages between agents in different organizations |
+| **Drawbridge** | Governed messages between agents in different organizations |
 
 | Assess and prove | What it does |
 |:--|:--|
