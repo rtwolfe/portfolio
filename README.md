@@ -16,9 +16,9 @@ I build the systems that let AI agents work in places that cannot tolerate a mis
 
 | | How it goes |
 |:--|:--|
-| **Day 0** | **The idea.** Talk it through. Chancery turns the product idea into a written plan and asks about whatever is missing. |
-| **Day 1** | **The design.** Citadel breaks the plan into agents and tool servers. Pick a standard, and its rules go into the design. |
-| **Days 2 to 4** | **The build.** Castellan compiles the agents. Charlotte compiles the tool servers. Both come out as finished Rust programs. |
+| **Day 0** | **The idea.** Talk it through. Chancery turns the idea into a written plan and asks about whatever is missing. |
+| **Day 1** | **The design.** Citadel breaks the plan into agents and MCP servers. Pick a standard, and its rules go into the design. |
+| **Days 2 to 4** | **The build.** Castellan compiles the agents. Charlotte compiles the MCP servers. Both come out as finished Rust programs. |
 | **Day 5** | **The proof.** Each agent is attacked on purpose: forged orders, swapped tools, hidden instructions. The result is a signed report. |
 | **Week 2** | **The beta.** It connects to real systems. Seneschal checks each call, a person approves the risky ones in Herald, and Vigil can stop it. |
 
