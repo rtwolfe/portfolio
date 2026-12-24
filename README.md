@@ -103,7 +103,7 @@ What that means for one agent:
 | Assess and prove | What it does |
 |:--|:--|
 | **Aegis** | Security audit of an agent before it ships |
-| **Recon** | Works out what an agent you did not build can actually do |
+| **Recon** | Reads the code of an agent you did not build and maps its tools and permissions |
 | **Argus** | Checks AI tools and agents against the rules of 17 standards |
 | **Chronicle** | Signs what happened while agents ran and maps it to compliance controls |
 | **Ordinance** | Writes compliance programs, and runs CMMC Level 2 mock assessments |
