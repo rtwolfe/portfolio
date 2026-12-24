@@ -17,7 +17,7 @@ I turn product ideas into AI agents that can work in places that cannot tolerate
 - **Chancery argues with the idea.** It asks who has the problem and what it costs them today, settles how success is measured and what is left out on purpose, and catches wishful thinking such as sunk cost and scope creep. It can say no: some ideas should not be built.
 - **Citadel breaks it into the right parts.** It asks "why not one agent?" before it adds a second, splits only for a reason, sets how much freedom each agent gets, and writes the rules of the chosen standard into every part.
 
-The plan passes three gates, and a person opens each one. Only then does the building start.
+The plan passes three gates, and a person opens each one. Only then does the building start. **Every product here started with these two.**
 
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
 
@@ -37,7 +37,7 @@ Ask for both, and they come out already connected. Then change one word: FedRAMP
 
 ### Foreman
 
-**AI agents shouldn't grade their own homework.** Foreman runs an agent under a fixed policy, records what it does from the operating system instead of from the agent, and stops it at the policy's limits.
+**AI agents shouldn't grade their own homework.** Foreman runs an agent under a fixed policy, records what it does from the operating system instead of from the agent, and stops it at the policy's limits. It was broken into pieces, built one piece at a time, then sent back through Stronghold again and again.
 
 - **Tests before approval.** An untrusted agent or MCP server runs sealed off. Foreman compares what it declared with what it actually did.
 - **Watches every release.** A new version is replayed against runs a person approved, and any new behavior is named.
