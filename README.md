@@ -6,11 +6,18 @@
 <a href="https://linkedin.com/in/timwolfe"><b>LinkedIn</b></a>
 </p>
 
-I build the systems that let AI agents work in places that cannot tolerate a mistake: defense, banking and healthcare. The rules are built into the agent, code enforces them while it runs, and an auditor can check the record afterward.
+I turn product ideas into AI agents that can work in places that cannot tolerate a mistake: defense, banking and healthcare. It starts with knowing what to build. The rules are built into the agent, code enforces them while it runs, and an auditor can check the record afterward.
 
 ## Stronghold
 
-**The compliance factory for AI agents and MCP servers.** Stronghold is a toolset of my own making. Security comes first. It designs, compiles and tests AI agents and the MCP servers that give them their tools, then guards them while they work. Name the standard, such as HIPAA, SOC 2 or FedRAMP, and its rules are built in from day one. From a product idea to a working beta, in weeks.
+**The compliance factory for AI agents and MCP servers.** Stronghold is a toolset of my own making. It starts with the product. The tools work out what to build, design it, compile it and test it, then guard it while it works. Security is part of the design, never added later: name the standard, such as HIPAA, SOC 2 or FedRAMP, and its rules are built in from day one. From a product idea to a working beta, in weeks.
+
+### The hard part is knowing what to build
+
+- **Chancery argues with the idea.** It asks who has the problem and what it costs them today, settles how success is measured and what is left out on purpose, and catches wishful thinking such as sunk cost and scope creep. It can say no: some ideas should not be built.
+- **Citadel breaks it into the right parts.** It asks "why not one agent?" before it adds a second, splits only for a reason, sets how much freedom each agent gets, and writes the rules of the chosen standard into every part.
+
+The plan passes three gates, and a person opens each one. Only then does the building start.
 
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
 
