@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="Tim Wolfe. Governed AI Systems for Regulated Environments. Co-CEO and architect, Interlocutor, LLC" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="Tim Wolfe. Governed AI Systems for Regulated Environments. Architect and designer of Stronghold" width="100%"></p>
 
 <p align="center">
 <a href="README.md"><b>Portfolio overview</b></a> &nbsp;·&nbsp;
