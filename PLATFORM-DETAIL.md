@@ -70,11 +70,9 @@ Stronghold answers each question with a separate program. This page follows one 
 
 ## What came out of it
 
-**Foreman** supervises AI agents that other people built. Its record of what an agent did comes from the operating system, never from the agent's own word. It stops the run at the policy's limits, and an auditor can check the signed verdict offline.
+**Foreman** is the flagship. It supervises AI agents that other people built. Its record of what an agent did comes from the operating system, never from the agent's own word. It stops the run at the policy's limits, and an auditor can check the signed verdict offline.
 
-**Postern** takes a product built inside Claude Code and turns it into a system the customer owns, with the sign-in, audit, monitoring, backup and recovery a business buyer asks for. The new system is compared with recordings of the original before Postern will sign.
-
-**Cutout** sends files between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
+**Postern** makes products built in Claude Code vendor-agnostic. It converts their skills, agents and MCP setups into standalone MCP servers and agents that the customer owns, and that can run on Claude, OpenAI or Amazon Bedrock. The new system comes with sign-in, audit, monitoring, backup and recovery, and it is compared with recordings of the original before Postern will sign.
 
 **Verity** and **Steward** read the tools a team already works in. Verity shows project managers what is going wrong. Steward shows product owners the state of their plans.
 

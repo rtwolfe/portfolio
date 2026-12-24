@@ -37,7 +37,7 @@ Ask for both, and they come out already connected. Then change one word: FedRAMP
 
 ### Foreman
 
-**AI agents shouldn't grade their own homework.** Foreman runs an agent under a fixed policy, records what it does from the operating system instead of from the agent, and stops it at the policy's limits. It was broken into pieces, built one piece at a time, then sent back through Stronghold again and again.
+**AI agents shouldn't grade their own homework.** Foreman, the flagship, runs an agent under a fixed policy, records what it does from the operating system instead of from the agent, and stops it at the policy's limits. It was broken into pieces, built one piece at a time, then sent back through Stronghold again and again.
 
 - **Tests before approval.** An untrusted agent or MCP server runs sealed off. Foreman compares what it declared with what it actually did.
 - **Watches every release.** A new version is replayed against runs a person approved, and any new behavior is named.
@@ -46,8 +46,9 @@ Ask for both, and they come out already connected. Then change one word: FedRAMP
 
 ### Postern
 
-**Turns a product built inside Claude Code into a system the customer owns.** These products work, then stall at the buyer's security review. Postern rebuilds them to stand up to that review.
+**Built in Claude Code. Owned by the customer. Tied to no AI vendor.** A product made of Claude Code skills, agents and MCP setups depends on Claude Code to run, and often stalls at the buyer's security review. Postern converts it into standalone MCP servers and agents that the customer owns.
 
+- **Vendor-agnostic.** The new agents can run on Claude, OpenAI or a compatible service, or Amazon Bedrock.
 - **Rebuilt, then compared.** The new system is checked against recordings of the original. Postern will not sign while any difference is unaccepted.
 - **Ready for a business buyer.** Sign-in and access control, audit, change control, monitoring, backup and recovery.
 - **Evidence included.** The customer gets a signed package mapped to the SOC 2 criteria, for their own auditor to review.
