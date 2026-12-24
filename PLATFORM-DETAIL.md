@@ -86,6 +86,4 @@ Stronghold answers each question with a separate program. This page follows one 
 - **Rust where a mistake would hurt.** Agents and tool servers ship as compiled programs.
 - **Tested against the real thing.** Programs are run against each other, attacked and cut off in the middle of a job, not only checked on paper.
 
-The legal side is built with it. My co-CEO, Jenifer McIntosh, is a privacy, compliance and IP lawyer (CIPP/US).
-
 I am glad to go deeper in conversation: **[LinkedIn](https://linkedin.com/in/timwolfe)**.
