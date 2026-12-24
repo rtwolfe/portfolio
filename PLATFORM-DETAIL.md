@@ -20,7 +20,7 @@ Stronghold answers each question with a separate program. This page follows one 
 | **Citadel** | What are the right parts? It breaks the plan into agents and tool servers, sets how much freedom each one gets, and writes the rules of the chosen standard into every part. |
 | **Augur** | Which AI model fits the job? It recommends one and shows the evidence. |
 
-**Why it matters.** Most failed AI projects were the wrong project, or five agents where one would do. A person approves the plan at three gates before the building starts.
+**Why it matters.** The costliest mistakes are made here: the wrong project, or five agents where one would do. A person approves the plan at three gates before the building starts.
 
 ## 2. Build it
 
@@ -74,7 +74,7 @@ Stronghold answers each question with a separate program. This page follows one 
 
 **Postern** takes a product built inside Claude Code and turns it into a system the customer owns, with the sign-in, audit, monitoring, backup and recovery a business buyer asks for. The new system is compared with recordings of the original before Postern will sign.
 
-**Cutout** sends files directly between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
+**Cutout** sends files between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
 
 **Verity** and **Steward** read the tools a team already works in. Verity shows project managers what is going wrong. Steward shows product owners the state of their plans.
 

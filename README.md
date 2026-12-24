@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><b>See Stronghold</b></a> &nbsp;·&nbsp;
-<a href="PLATFORM-DETAIL.md"><b>Technical detail</b></a> &nbsp;·&nbsp;
+<a href="PLATFORM-DETAIL.md"><b>How the pieces fit</b></a> &nbsp;·&nbsp;
 <a href="https://linkedin.com/in/timwolfe"><b>LinkedIn</b></a>
 </p>
 
@@ -19,7 +19,7 @@ I turn product ideas into AI agents that can work in places that cannot tolerate
 
 The plan passes three gates, and a person opens each one. Only then does the building start. **Every product here started with these two.**
 
-<a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: every application, and every connection between them, from the first idea to the products built on top" width="100%"></a>
+<a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/stronghold.png" alt="The Stronghold factory: 26 applications and the connections between them, from the first idea to the products built on top" width="100%"></a>
 
 <a href="https://rtwolfe.github.io/portfolio/stronghold/"><img src="assets/how-it-goes.png" alt="How it goes. Day 0, the idea: Chancery turns it into a written plan. Day 1, the design: Citadel breaks the plan into agents and MCP servers, with the rules of the chosen standard. Days 2 to 4, the build: Castellan compiles the agents and Charlotte the MCP servers, as finished Rust programs. Day 5, the proof: each agent is attacked on purpose, and the result is a signed test report. Week 2, the beta: it connects to real systems, Seneschal checks each call, a person approves the risky ones in Herald, and Vigil can stop it." width="100%"></a>
 
@@ -46,7 +46,7 @@ Ask for both, and they come out already connected. Then change one word: FedRAMP
 
 ### Postern
 
-**Turns a product built inside Claude Code into a system the customer owns.** These products work, then stall at the buyer's security review. Postern rebuilds them to pass that conversation.
+**Turns a product built inside Claude Code into a system the customer owns.** These products work, then stall at the buyer's security review. Postern rebuilds them to stand up to that review.
 
 - **Rebuilt, then compared.** The new system is checked against recordings of the original. Postern will not sign while any difference is unaccepted.
 - **Ready for a business buyer.** Sign-in and access control, audit, change control, monitoring, backup and recovery.
@@ -54,7 +54,7 @@ Ask for both, and they come out already connected. Then change one word: FedRAMP
 
 ### Cutout
 
-**Two computers. One file. Nothing in between.** Cutout sends files directly between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
+**Two computers. One file. Nothing in between can read it.** Cutout sends files between two people over a post-quantum encrypted channel. There is no account to open, and no service ever holds a key or a copy.
 
 - **Built for the next generation of attacks.** Post-quantum and classical cryptography work together, so breaking one is not enough.
 - **Past transfers stay private.** Every session uses fresh keys, so a key stolen later does not open old transfers.
@@ -73,10 +73,10 @@ Pick a standard, or combine several and the strictest rule wins. Its rules decid
 
 What that means for one agent:
 
-- **HIPAA:** An agent may never access patient data without an authorized purpose and an audit trail. A person approves access to patient data, sending it, changing it.
-- **DoD IL5:** An agent may never send any data outside the air-gapped enclave. A person approves any outside communication, data access, configuration changes.
-- **PCI DSS:** An agent may never store full track data, CVV or PIN after authorization. A person approves access to card data, payment processing, data export.
-- **EU AI Act:** An agent may never make automated decisions with legal effect without human review. A person approves biometric processing, safety-critical decisions.
+- **HIPAA:** An agent may never access patient data without an authorized purpose and an audit trail. A person approves sending or changing patient data.
+- **DoD IL5:** An agent may never send any data outside the air-gapped enclave. A person approves configuration changes.
+- **PCI DSS:** An agent may never store full track data, CVV or PIN after authorization. A person approves payment processing and data export.
+- **EU AI Act:** An agent may never make automated decisions with legal effect without human review. A person approves safety-critical decisions.
 
 **Then it writes the evidence:** FedRAMP security plans in OSCAL, NIST 800-171 plans with the SPRS score, DISA STIG checklists, ISO 42001 assessments, reports for PCI DSS, GLBA, FFIEC and SOX, model cards for SR 11-7, and change control plans for medical AI.
 
@@ -111,8 +111,8 @@ What that means for one agent:
 
 | Deliver | What it does |
 |:--|:--|
-| **Legation** | Runs agents inside a customer's own network, so raw data never leaves it |
-| **Arsenal** | Hardened, read-only security tool servers, built to run with no internet |
+| **Legation** | Built to run agents inside a customer's own network and keep raw data there |
+| **Arsenal** | Hardened, read-only security tool servers, nearly all built to run with no internet |
 | **Hydra** | Sends each request to the right AI model, and controls what data may leave |
 
 | Run the product team | What it does |
@@ -125,7 +125,7 @@ What that means for one agent:
 
 **Measured on client engagements:** product plans went from two weeks to three days across eight products. Onboarding went from three weeks to a day-two brief across five engagements. Stories right the first time went from 60% to over 90%.
 
-How each one works: **[technical detail](PLATFORM-DETAIL.md)**.
+What each one is for, and how they work together: **[how the pieces fit](PLATFORM-DETAIL.md)**.
 
 ## About
 
