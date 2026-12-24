@@ -129,7 +129,7 @@ How each one works: **[technical detail](PLATFORM-DETAIL.md)**.
 
 ## About
 
-I am co-CEO of **Interlocutor, LLC**, and I designed and wrote this platform. My co-CEO, Jenifer McIntosh, is a privacy, compliance and IP lawyer (CIPP/US) and owns the legal side. Engineers guessing at the law build controls that fail an audit. Legal policy that no system can enforce isn't governance. We build the two halves together.
+I am an architect and designer, and I designed and wrote this platform. Engineers guessing at the law build controls that fail an audit. Legal policy that no system can enforce isn't governance. I build the two halves together.
 
 Before this: more than 20 years running enterprise technology, two IPOs (Quinstreet and Responsys), five companies later acquired, senior roles at Salesforce and Oracle, and U.S. Air Force service on Minuteman missile systems.
 
